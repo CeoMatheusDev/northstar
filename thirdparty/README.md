@@ -70,6 +70,31 @@ Files extracted from upstream source:
 - `LICENSE`
 
 
+## Assimp
+
+- Upstream: https://github.com/assimp/assimp
+- Version: git (e3dbffc62ab870f92e592501fae63c416edd05ba, 2026)
+- License: BSD 3-Clause
+
+Integration:
+
+- Git submodule `thirdparty/Assimp`, pinned to the version above (post v6.0.6).
+  Chosen replacement for `ufbx` in model import (see the migration table in the
+  "Ave" section); the importer module work is a separate step.
+- Sources: `code/Common`, `code/Material`, `code/PostProcessing` and the
+  per-format importers in `code/AssetLib`. Compile with `include/`, `code/`,
+  `contrib/` and the bundled contrib libraries (`pugixml`, `utf8cpp`,
+  `rapidjson`, `clipper`, `earcut-hpp`, `poly2tri`, `openddlparser`, `unzip`,
+  `zip`, `stb`) on the include path, `RAPIDJSON_HAS_STDSTRING=1`, and a
+  generated `assimp/config.h` (from `include/assimp/config.h.in`; only
+  `ASSIMP_DOUBLE_PRECISION` is conditional). Use the engine's bundled
+  `thirdparty/zlib` for compression. `code/Common/Version.cpp` expects the
+  CMake-generated `revision.h`; the USD importer needs the `contrib/tinyusdz`
+  nested submodule and can be disabled with `ASSIMP_BUILD_NO_USD_IMPORTER`.
+- Validated with 104 clean source compiles: core, material, post-processing
+  and the Obj, glTF, glTF2 and Collada importers.
+
+
 ## astcenc
 
 - Upstream: https://github.com/ARM-software/astc-encoder

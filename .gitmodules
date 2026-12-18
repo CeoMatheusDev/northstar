@@ -37,3 +37,6 @@
 [submodule "FidelityFX-CACAO"]
 	path = thirdparty/FidelityFX-CACAO
 	url = https://github.com/GPUOpen-Effects/FidelityFX-CACAO.git
+[submodule "Assimp"]
+	path = thirdparty/Assimp
+	url = https://github.com/assimp/assimp.git
