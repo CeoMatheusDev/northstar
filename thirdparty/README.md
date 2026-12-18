@@ -105,6 +105,26 @@ Patches:
 - `0007-unused-value.patch` ([GH-125561](https://github.com/northstarengine/northstar/pull/125561))
 
 
+## BehaviorTree.CPP
+
+- Upstream: https://github.com/BehaviorTree/BehaviorTree.CPP
+- Version: 4.11.2 (4a4d1ca18c2fba690e950ec2ef0a883c49162346, 2026)
+- License: MIT
+
+Integration:
+
+- Git submodule `thirdparty/BehaviorTree.CPP`, pinned to the version above.
+- Build the sources in `src/` (excluding the optional components backed by
+  system dependencies: `controls/manual_node.cpp` (ncurses),
+  `loggers/bt_sqlite_logger.cpp` (SQLite), `loggers/groot2_publisher.cpp`
+  (libzmq) and the Windows-only `shared_library_WIN.cpp`), together with the
+  bundled `3rdparty/tinyxml2/tinyxml2.cpp`. Use `include/`,
+  `3rdparty/{tinyxml2,minicoro,minitrace,flatbuffers}` as include paths and
+  define `BTCPP_LIBRARY_VERSION` to the version above.
+- `schematron_template.gen.h` is generated from `src/schematron_template.h.in`
+  and `src/btcpp4_schematron.sch` the same way upstream CMake does.
+
+
 ## brotli
 
 - Upstream: https://github.com/google/brotli
