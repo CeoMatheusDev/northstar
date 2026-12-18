@@ -22,3 +22,6 @@
 [submodule "SPIRV-Tools"]
 	path = thirdparty/SPIRV-Tools
 	url = https://github.com/KhronosGroup/SPIRV-Tools.git
+[submodule "LuaJIT"]
+	path = thirdparty/LuaJIT
+	url = https://github.com/LuaJIT/LuaJIT.git

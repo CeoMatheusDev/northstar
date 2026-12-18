@@ -730,6 +730,25 @@ Patches:
 See `linuxbsd_headers/README.md`.
 
 
+## LuaJIT
+
+- Upstream: https://github.com/LuaJIT/LuaJIT
+- Version: git (b82d612fe6d4d9901e63cb9fb9d7ddd201b03180, 2026)
+- License: MIT (see `COPYRIGHT`)
+
+Integration:
+
+- Git submodule `thirdparty/LuaJIT`, pinned to the version above (LuaJIT 2.1
+  rolling branch).
+- LuaJIT carries its own build system: `make` in `src/` runs the `dynasm`
+  host toolchain (`buildvm`) that generates `luajit.h`, the `lj_vm` object and
+  the bytecode files before compiling the runtime. An engine integration
+  should drive that generation step and then build `src/lib_*.c`, `src/lj_*.c`
+  and the generated `lj_vm` object with `src/` on the include path.
+  Validated with a full host build at this revision (`libluajit.a`,
+  `libluajit.so` and the `luajit` interpreter all build cleanly).
+
+
 ## manifold
 
 - Upstream: https://github.com/elalish/manifold
