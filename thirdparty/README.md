@@ -1291,8 +1291,9 @@ Files extracted from upstream source:
 `vk_enum_string_helper.h` is taken from the matching `Vulkan-Utility-Libraries`
 SDK release: https://github.com/KhronosGroup/Vulkan-Utility-Libraries/blob/main/include/vulkan/vk_enum_string_helper.h
 
-`vk_mem_alloc.h` is taken from https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator
-Version: 3.3.0 (1d8f600fd424278486eade7ed3e877c99f0846b1, 2025)
+`vk_mem_alloc.h` is taken from the `VulkanMemoryAllocator` submodule (see the
+"VulkanMemoryAllocator" section), from `include/vk_mem_alloc.h`
+Version: 3.5.0 (0f1a757da579831283413295cc7f3b47eb521c77, 2026)
 `vk_mem_alloc.cpp` is a Northstar file and should be preserved on updates.
 
 Patches:
@@ -1301,6 +1302,23 @@ Patches:
 - `0002-VMA-northstar-vulkan.patch` ([GH-97510](https://github.com/northstarengine/northstar/pull/97510))
 - `0003-VMA-add-vmaCalculateLazilyAllocatedBytes.patch` ([GH-99257](https://github.com/northstarengine/northstar/pull/99257))
 - `0004-VMA-ignore-maxMemoryAllocationCount.patch` ([GH-125146](https://github.com/northstarengine/northstar/pull/125146))
+
+
+## VulkanMemoryAllocator
+
+- Upstream: https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator
+- Version: 3.5.0 (0f1a757da579831283413295cc7f3b47eb521c77, 2026)
+- License: MIT
+
+Integration:
+
+- Git submodule `thirdparty/VulkanMemoryAllocator`, pinned to the version above.
+- The engine's working copy is `thirdparty/vulkan/vk_mem_alloc.h`, taken from this
+  submodule's `include/vk_mem_alloc.h` with the Northstar patches listed under
+  the "vulkan" section applied on top (`0002`, `0003` and `0004`; `0004` is
+  rebased to the free bit `0x800` since `0x400` is now `KHR_EXTENDED_FLAGS_BIT`).
+  It is compiled once by `thirdparty/vulkan/vk_mem_alloc.cpp` and consumed by
+  `drivers/vulkan`.
 
 
 ## wayland
