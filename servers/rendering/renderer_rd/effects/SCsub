@@ -21,6 +21,15 @@ thirdparty_sources = [thirdparty_dir + file for file in thirdparty_sources]
 
 env_effects.Prepend(CPPPATH=[thirdparty_dir])
 
+if env["vulkan"]:
+    cacao_dir = "#thirdparty/fidelityfx-cacao/"
+    thirdparty_sources += [
+        cacao_dir + "src/ffx_cacao.cpp",
+        cacao_dir + "src/ffx_cacao_impl.cpp",
+    ]
+    env_effects.Append(CPPDEFINES=["FFX_CACAO_ENABLE_VULKAN"])
+    env_effects.Prepend(CPPPATH=[cacao_dir + "inc", cacao_dir + "src"])
+
 
 def areatex_builder(target, source, env):
     buffer = methods.get_buffer(str(source[0]))

@@ -30,6 +30,10 @@
 
 #include "ss_effects.h"
 
+#ifdef FFX_CACAO_ENABLE_VULKAN
+#include "cacao_rd.h"
+#endif
+
 #include "core/config/project_settings.h"
 #include "servers/rendering/renderer_rd/effects/copy_effects.h"
 #include "servers/rendering/renderer_rd/storage_rd/material_storage.h"
@@ -1160,6 +1164,39 @@ void SSEffects::ssao_allocate_buffers(Ref<RenderSceneBuffersRD> p_render_buffers
 }
 
 void SSEffects::generate_ssao(Ref<RenderSceneBuffersRD> p_render_buffers, SSAORenderBuffers &p_ssao_buffers, uint32_t p_view, RID p_normal_buffer, const Projection &p_projection, const SSAOSettings &p_settings) {
+#ifdef FFX_CACAO_ENABLE_VULKAN
+	if (RD::get_singleton()->get_device_api_name() == "Vulkan") {
+		RID depth_texture = p_render_buffers->get_depth_texture(p_view);
+		if (depth_texture.is_valid()) {
+			const StringName cacao_scope = SNAME("rb_cacao");
+			Ref<CACAOContextRD> cacao = p_render_buffers->get_custom_data(cacao_scope);
+			if (cacao.is_null()) {
+				cacao.instantiate();
+				cacao->configure(p_render_buffers.ptr());
+				p_render_buffers->set_custom_data(cacao_scope, cacao);
+			}
+
+			FFX_CACAO_Settings cacao_settings = FFX_CACAO_DEFAULT_SETTINGS;
+			cacao_settings.radius = p_settings.radius;
+			cacao_settings.shadowMultiplier = p_settings.intensity;
+			cacao_settings.shadowPower = p_settings.power;
+			cacao_settings.horizonAngleThreshold = p_settings.horizon;
+			cacao_settings.fadeOutFrom = ssao_fadeout_from;
+			cacao_settings.fadeOutTo = ssao_fadeout_to;
+			cacao_settings.qualityLevel = (FFX_CACAO_Quality)ssao_quality;
+			cacao_settings.adaptiveQualityLimit = ssao_adaptive_target;
+			cacao_settings.blurPassCount = ssao_blur_passes;
+			cacao_settings.sharpness = p_settings.sharpness;
+			cacao_settings.detailShadowStrength = p_settings.detail;
+
+			RID output_texture = p_render_buffers->get_texture_slice(RB_SCOPE_SSAO, RB_FINAL, p_view, 0);
+			if (cacao->process(p_render_buffers, p_view, depth_texture, output_texture, p_ssao_buffers.half_size, p_projection, cacao_settings)) {
+				return;
+			}
+		}
+	}
+#endif
+
 	UniformSetCacheRD *uniform_set_cache = UniformSetCacheRD::get_singleton();
 	ERR_FAIL_NULL(uniform_set_cache);
 	MaterialStorage *material_storage = MaterialStorage::get_singleton();

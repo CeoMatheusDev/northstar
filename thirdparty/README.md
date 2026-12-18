@@ -295,6 +295,28 @@ Patches:
 - `0001-remove-bc7enc.patch` ([GH-101362](https://github.com/northstarengine/northstar/pull/101362))
 
 
+## fidelityfx-cacao
+
+- Upstream: https://github.com/GPUOpen-Effects/FidelityFX-CACAO
+- Version: 1.2 (0ddca95e6714727a252ead345591ca8f2598f261)
+- License: MIT
+
+Files extracted from upstream source:
+
+- `ffx_cacao.cpp`, `ffx_cacao_impl.cpp`, `ffx_cacao.h`, `ffx_cacao_impl.h`,
+  and `ffx_cacao_defines.h`
+- `ffx_cacao.hlsl` and `ffx_cacao_bindings.hlsl`
+- 33 precompiled 32-bit Vulkan SPIR-V shader headers, generated with glslang 16.4.0
+- `license.txt` and `NOTICES.txt`
+
+Integration:
+
+- The Vulkan renderer uses CACAO for SSAO. Other rendering backends and failed
+  CACAO initialization continue to use the existing SSAO implementation.
+- The upstream `FidelityFX-CACAO` checkout is left unchanged; this extracted
+  copy keeps the engine integration and generated shaders in the main repository.
+
+
 ## fonts
 
 - `DroidSansFallback.woff2`:

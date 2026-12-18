@@ -7338,6 +7338,11 @@ uint64_t RenderingDeviceDriverVulkan::get_resource_native_handle(DriverResource 
 	}
 }
 
+uint64_t RenderingDeviceDriverVulkan::command_buffer_get_native_handle(CommandBufferID p_command_buffer) const {
+	const CommandBufferInfo *command_buffer = (const CommandBufferInfo *)p_command_buffer.id;
+	return (uint64_t)(uintptr_t)command_buffer->vk_command_buffer;
+}
+
 uint64_t RenderingDeviceDriverVulkan::get_total_memory_used() {
 	const VkPhysicalDeviceMemoryProperties *memory_properties = nullptr;
 	vmaGetMemoryProperties(allocator, &memory_properties);
