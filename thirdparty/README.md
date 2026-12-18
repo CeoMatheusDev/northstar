@@ -1062,6 +1062,22 @@ Patches:
 - `0001-remove-try-catch.patch` ([GH-123123](https://github.com/northstarengine/northstar/pull/123123))
 
 
+## ozz-animation
+
+- Upstream: https://github.com/guillaumeblanc/ozz-animation
+- Version: 0.17.0 (744eb9d99f606eda849acb0b1204f7a3dc20bca1, 2026)
+- License: MIT
+
+Integration:
+
+- Git submodule `thirdparty/ozz-animation`, pinned to the version above.
+- The animation runtime and offline builders are the `src/**/*.cc` sources
+  outside `animation/offline/fbx/` (Autodesk FBX SDK tooling) and
+  `animation/offline/tools/` (jsoncpp-based `import2ozz` tool), with `include/`
+  and `src/` on the include path. `samples/`, `test/` and `extern/` are not
+  part of the engine build.
+
+
 ## pcre2
 
 - Upstream: https://github.com/PCRE2Project/pcre2

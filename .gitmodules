@@ -25,3 +25,6 @@
 [submodule "LuaJIT"]
 	path = thirdparty/LuaJIT
 	url = https://github.com/LuaJIT/LuaJIT.git
+[submodule "ozz-animation"]
+	path = thirdparty/ozz-animation
+	url = https://github.com/guillaumeblanc/ozz-animation.git
