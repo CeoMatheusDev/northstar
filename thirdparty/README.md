@@ -1060,16 +1060,18 @@ Files extracted from upstream source:
 - `AUTHORS.md` and `LICENCE.md`
 
 
-## recastnavigation
+## RecastNavigation
 
 - Upstream: https://github.com/recastnavigation/recastnavigation
-- Version: 1.6.0 (6dc1667f580357e8a2154c28b7867bea7e8ad3a7, 2023)
+- Version: git (9f4ce64458dfae86e1239c525ddc219c4e9e06f1, 2026)
 - License: zlib
 
-Files extracted from upstream source:
+Integration:
 
-- `Recast/` folder without `CMakeLists.txt`
-- `License.txt`
+- Git submodule `thirdparty/RecastNavigation`, pinned to the version above.
+  `modules/navigation_3d/SCsub` builds the `Recast/Source` sources backing the
+  3D navigation mesh, with `Recast/Include` on the include path. This replaces
+  the previously vendored `Recast/` subset (archived in `thirdparty/Ave`).
 
 
 ## re-spirv

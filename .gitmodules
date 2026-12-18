@@ -13,3 +13,6 @@
 [submodule "BehaviorTree.CPP"]
 	path = thirdparty/BehaviorTree.CPP
 	url = https://github.com/BehaviorTree/BehaviorTree.CPP.git
+[submodule "RecastNavigation"]
+	path = thirdparty/RecastNavigation
+	url = https://github.com/recastnavigation/recastnavigation.git
