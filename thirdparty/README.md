@@ -398,6 +398,29 @@ Integration:
   upscaler/provider units (shader-blob units excluded as above).
 
 
+## Filament
+
+- Upstream: https://github.com/google/filament
+- Version: git (30c80ec479abd3e693c33a5ea095ccc7b0b44ee4, 2026)
+- License: Apache 2.0
+
+Integration:
+
+- Git submodule `thirdparty/Filament`, pinned to the version above (post
+  1.83.0 RC cut). The renderer core is `filament/` (GPU backends under
+  `filament/backend/`), the material compiler is `libs/filamat`, and the
+  support libraries are in `libs/` (`utils`, `math`, `filabridge`, `filaflat`,
+  `image`, `geometry`, `gltfio`, ...).
+- Compile as C++20 with `-fpermissive` on GCC (injected `using` aliases) and
+  include roots `libs/<lib>/include`, `filament/backend/include`, plus the
+  bundled third parties `third_party/robin-map/include` and
+  `third_party/mikktspace/include`. `libs/geometry` uses the engine's bundled
+  `thirdparty/meshoptimizer`. Full wiring (device backends, shader generation
+  from `shaders/`, material packages) follows the upstream CMake build.
+- Validated with 46 clean source compiles: `libs/utils`, `libs/filabridge`,
+  `libs/filaflat`, `libs/image` and `libs/geometry`.
+
+
 ## fonts
 
 - `DroidSansFallback.woff2`:

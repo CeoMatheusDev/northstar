@@ -49,3 +49,6 @@
 [submodule "OpenImageDenoise"]
 	path = thirdparty/OpenImageDenoise
 	url = https://github.com/RenderKit/oidn.git
+[submodule "Filament"]
+	path = thirdparty/Filament
+	url = https://github.com/google/filament.git
