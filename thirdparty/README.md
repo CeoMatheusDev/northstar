@@ -1122,6 +1122,25 @@ Patches:
 - `0004-add-header-guard.patch` ([GH-121392](https://github.com/northstarengine/northstar/pull/121392))
 
 
+## OpenImageDenoise
+
+- Upstream: https://github.com/RenderKit/oidn
+- Version: 2.5.1 (6602ee2ca38a1a2a02135beed8f6e68eed630180, 2026)
+- License: Apache 2.0
+
+Integration:
+
+- Git submodule `thirdparty/OpenImageDenoise`, pinned to the version above.
+- The library is `api/api.cpp` plus `common/` and `core/`; the device backends
+  are in `devices/` (CPU/GPU) and the trained weights in `weights/`. Compile
+  with the repo root, `include/`, `core/`, `common/` and `api/` on the include
+  path and a generated `config.h` (from `include/OpenImageDenoise/config.h.in`,
+  resolved both as the bare `config.h` and as
+  `include/OpenImageDenoise/config.h`). Define `OIDN_LIBRARY_NAME` (library
+  name string used by the module loader).
+- Validated with 34 clean source compiles: `api`, `common` and `core`.
+
+
 ## openxr
 
 - Upstream: https://github.com/KhronosGroup/OpenXR-SDK

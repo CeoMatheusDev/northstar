@@ -46,3 +46,6 @@
 [submodule "FidelityFX-SDK"]
 	path = thirdparty/FidelityFX-SDK
 	url = https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK.git
+[submodule "OpenImageDenoise"]
+	path = thirdparty/OpenImageDenoise
+	url = https://github.com/RenderKit/oidn.git
