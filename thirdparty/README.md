@@ -579,6 +579,28 @@ Patches:
 - `0001-backport-upstream-commit-63f2f57.patch` ([GH-121974](https://github.com/northstarengine/northstar/pull/121974))
 
 
+## KTX-Software
+
+- Upstream: https://github.com/KhronosGroup/KTX-Software
+- Version: git (7078dfdfd92dc96cfed93ee26b0197b6477cec73, 2026)
+- License: Apache 2.0
+
+Integration:
+
+- Git submodule `thirdparty/KTX-Software`, pinned to the version above (post
+  v5.0.0-rc2). This is the upstream successor of the vendored `libktx` subset
+  (see the "libktx" section) that `modules/ktx` currently builds.
+- The library is `lib/src` plus `external/dfdutils`, with `lib/include`,
+  `lib/src`, `other_include`, `utils`, `external/` and `external/dfdutils` on
+  the include path (for `KHR/khr_df.h`, `dfdutils/dfd.h` and `unused.h`).
+  `texture2.c` uses the engine's bundled `zstd` headers;
+  `basis_transcode.cpp` and `miniz_wrapper.cpp` use the bundled
+  `external/basis_universal` transcoder. KTX1/KTX2 support is always compiled;
+  the optional pieces are the Vulkan/OpenGL upload paths (`vk_funcs.c`,
+  `gl_funcs.c`, `glloader.c`), `etcunpack.cxx` and the encoder
+  sources (`basis_encode.cpp`, `astc_codec.cpp`).
+
+
 ## libbacktrace
 
 - Upstream: https://github.com/ianlancetaylor/libbacktrace

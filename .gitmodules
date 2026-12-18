@@ -31,3 +31,6 @@
 [submodule "TressFX"]
 	path = thirdparty/TressFX
 	url = https://github.com/GPUOpen-Effects/TressFX.git
+[submodule "KTX-Software"]
+	path = thirdparty/KTX-Software
+	url = https://github.com/KhronosGroup/KTX-Software.git
