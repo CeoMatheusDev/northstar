@@ -26,7 +26,11 @@ Files extracted from upstream source:
 Files extracted from upstream source:
 
 - `ffx_a.h` and `ffx_fsr1.h` from `ffx-fsr`
-- `license.txt`
+- `LICENSE.txt`
+
+Integration:
+
+- The headers are included by the renderer's FSR upscale shader at `servers/rendering/renderer_rd/shaders/effects/fsr_upscale.glsl`.
 
 
 ## amd-fsr2
