@@ -28,3 +28,6 @@
 [submodule "ozz-animation"]
 	path = thirdparty/ozz-animation
 	url = https://github.com/guillaumeblanc/ozz-animation.git
+[submodule "TressFX"]
+	path = thirdparty/TressFX
+	url = https://github.com/GPUOpen-Effects/TressFX.git

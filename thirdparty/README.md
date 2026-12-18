@@ -1307,6 +1307,29 @@ Patches:
 - `0002-fix-multipart-header-stale-size.patch` ([GH-124638](https://github.com/northstarengine/northstar/pull/124638))
 
 
+## TressFX
+
+- Upstream: https://github.com/GPUOpen-Effects/TressFX
+- Version: 4.1 (ba0bdacdfb964e38522fda812bf23169bc5fa603, 2020)
+- License: MIT
+
+Integration:
+
+- Git submodule `thirdparty/TressFX`, pinned to the version above.
+- The hair library is `src/TressFX/` together with the AMD math helpers in
+  `src/Math/` and the shaders in `src/TressFX/Shaders/`. Compile with `src/`,
+  `src/TressFX/` and `src/Math/` on the include path and `TRESSFX_VK` defined
+  (selects the Vulkan flavor of the GPU access layer in `src/EngineInterface.h`).
+- The GPU access layer (EI) is implemented by the bundled sample framework
+  against Cauldron (nested `libs/cauldron` submodule, Windows oriented). The
+  engine integration replaces it with its own EI implementation; the full core
+  source set compiles against the EI API surface (validated).
+- Portability adjustments applied in the submodule working tree:
+  `src/TressFX/TressFXAsset.h` include separator fix (`Math\\Transform.h` to
+  `Math/Transform.h`) and `src/SceneGLTFImpl.h` (`GetWorldSpaceSkeletonMats`
+  returns a reference instead of relying on the MSVC rvalue-binding extension).
+
+
 ## ufbx
 
 - Upstream: https://github.com/ufbx/ufbx
