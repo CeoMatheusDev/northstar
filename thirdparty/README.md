@@ -129,6 +129,20 @@ Files extracted from upstream source:
 - `ca-bundle.crt`
 
 
+## cgltf
+
+- Upstream: https://github.com/jkuhlmann/cgltf
+- Version: git (85cd62382dfea638278962690cf515023f33ed00, 2026)
+- License: MIT
+
+Integration:
+
+- Git submodule `thirdparty/cgltf`, pinned to the version above. Header-only
+  glTF 2.0 parser/loader and writer: include `cgltf.h` (or `cgltf_write.h`) with
+  `thirdparty/cgltf` on the include path, defining `CGLTF_IMPLEMENTATION` (and
+  `CGLTF_WRITE_IMPLEMENTATION`) in exactly one translation unit.
+
+
 ## clipper2
 
 - Upstream: https://github.com/AngusJohnson/Clipper2
