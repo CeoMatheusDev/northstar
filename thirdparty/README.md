@@ -41,6 +41,14 @@ Files extracted from upstream source:
 - `shaders` folder from `src/ffx-fsr2-api` with `ffx_*.hlsl` files excluded
 - `LICENSE.txt`
 
+Integration notes:
+
+- The source is vendored at this directory so the engine's existing FSR2 and shader include paths resolve.
+- GCC compatibility defines `_countof` and maps `wcscpy_s` to `wcscpy`; `stdlib.h` provides `size_t`.
+- GLSL `#version` directives are commented out because the engine shader builder supplies the version.
+- The GLSL resource formats are adjusted to supported formats, the unused prepared-input binding is removed, and unsupported force-16 includes are omitted.
+- The runtime dispatch uses the motion vectors and camera parameters defined by FSR2 2.2.1; it does not expose a reprojection-matrix field.
+
 Patches:
 
 - `0001-build-fixes.patch` ([GH-81197](https://github.com/northstarengine/northstar/pull/81197))
@@ -528,10 +536,9 @@ Patches:
 - Version: 5.6.0 (e77f175595e64cb44218cc9d9d56fc365ad0e36a, 2026)
 - License: MIT
 
-Files extracted from upstream source:
+Integration:
 
-- All files in `Jolt/`, except `Jolt/Jolt.cmake`, any files dependent on `ENABLE_OBJECT_STREAM` as seen in `Jolt/Jolt.cmake` and the `Jolt/Physics/Hair/`, `Jolt/Compute/` and `Jolt/Shaders/` folders.
-- `LICENSE`
+- Git submodule `thirdparty/jolt_physics`, pinned to the version above. `modules/jolt_physics/SCsub` selects the engine's source files.
 
 Patches:
 
@@ -598,6 +605,12 @@ Files extracted from upstream source:
 - `lib/{basis_sgd.h,formatsize.h,gl_format.h,ktxint.h,uthash.h,vk_format.h,vkformat_enum.h,checkheader.c,swap.c,hashlist.c,vkformat_check*.c,vkformat_typesize.c,basis_transcode.cpp,miniz_wrapper.cpp,filestream.*,memstream.*,texture*}`
 - `other_include/KHR/`
 - `utils/unused.h`
+
+Integration notes:
+
+- The 4.4.2 source subset is vendored at `thirdparty/libktx`, the path used by `modules/ktx/SCsub`.
+- Basis Universal include paths and the UASTC LDR transcoder type are adapted to the engine's bundled Basis version.
+- 3D ASTC format cases are disabled because the engine's Vulkan headers do not define those formats.
 
 Patches:
 
@@ -1200,10 +1213,9 @@ Patches:
 - Version: 0.23.1 (26a482ae66871d7de36eb722aa060bce95bce274, 2026)
 - License: MIT
 
-Files extracted from upstream source:
+Integration:
 
-- `ufbx.{c,h}`
-- `LICENSE`
+- Git submodule `thirdparty/ufbx`, pinned to the version above. `modules/fbx/SCsub` builds `ufbx.c`.
 
 
 ## vhacd

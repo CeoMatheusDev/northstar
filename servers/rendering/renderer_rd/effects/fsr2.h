@@ -169,7 +169,6 @@ public:
 		float delta_time = 0.0f;
 		float sharpness = 0.0f;
 		bool reset_accumulation = false;
-		Projection reprojection;
 	};
 
 	FSR2Effect();
