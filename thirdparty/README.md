@@ -1158,6 +1158,32 @@ Files extracted from upstream source:
 - `AUTHORS.md` and `LICENCE.md`
 
 
+## PhysX
+
+- Upstream: https://github.com/NVIDIA-Omniverse/PhysX
+- Version: 4.1.2 (a2c0428acab643e60618c681b501e86f7fd558cc, 2022)
+- License: BSD 3-Clause
+
+Integration:
+
+- Git submodule `thirdparty/PhysX`, pinned to the version above. Chosen
+  replacement for `jolt_physics` in real-time physics (see the migration table
+  in the "Ave" section); the physics-server module work is a separate step.
+- Sources: `physx/include` (public API), `pxshared/include` (foundation
+  headers) and `physx/source/` (`foundation`, `common`, `geomutils`,
+  `lowlevel`, `lowlevelaabb`, `lowleveldynamics`, `immediatemode`, `physx`
+  and friends). Compile with exactly one of `NDEBUG`/`_DEBUG` defined,
+  `PX_PHYSX_STATIC_LIB` for static builds, and include roots `physx/include`,
+  `pxshared/include`, `physx/source` plus the `include/` and `src/` folders of
+  each built module (`foundation`, `common`, `geomutils`) and the
+  `geomutils/src` subfolders. Skip per-platform folders such as
+  `common/src/windows/` on Linux. The upstream premake
+  (`generate_projects.sh`) flow is not needed when compiling the modules
+  directly.
+- Validated with 138 clean source compiles: `geomutils`, `foundation` and
+  `common`.
+
+
 ## RecastNavigation
 
 - Upstream: https://github.com/recastnavigation/recastnavigation

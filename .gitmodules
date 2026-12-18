@@ -40,3 +40,6 @@
 [submodule "Assimp"]
 	path = thirdparty/Assimp
 	url = https://github.com/assimp/assimp.git
+[submodule "PhysX"]
+	path = thirdparty/PhysX
+	url = https://github.com/NVIDIA-Omniverse/PhysX.git
