@@ -30,7 +30,7 @@
 
 #include "editor_scene_importer_fbx2gltf.h"
 
-#include "editor_scene_importer_ufbx.h"
+#include "editor_scene_importer_assimp.h"
 
 #include "core/config/project_settings.h"
 #include "core/io/resource_importer.h"
@@ -47,8 +47,8 @@ Node *EditorSceneFormatImporterFBX2GLTF::import_scene(const String &p_path, uint
 		const HashMap<StringName, Variant> &p_options,
 		List<String> *r_missing_deps, Error *r_err) {
 	// FIXME: Hack to work around GH-86309.
-	if (p_options.has("fbx/importer") && int(p_options["fbx/importer"]) == EditorSceneFormatImporterUFBX::FBX_IMPORTER_UFBX) {
-		Ref<EditorSceneFormatImporterUFBX> fbx2gltf_importer;
+	if (p_options.has("fbx/importer") && int(p_options["fbx/importer"]) == EditorSceneFormatImporterAssimp::FBX_IMPORTER_ASSIMP) {
+		Ref<EditorSceneFormatImporterAssimp> fbx2gltf_importer;
 		fbx2gltf_importer.instantiate();
 		Node *scene = fbx2gltf_importer->import_scene(p_path, p_flags, p_options, r_missing_deps, r_err);
 		if (r_err && *r_err == OK) {
@@ -128,8 +128,8 @@ Node *EditorSceneFormatImporterFBX2GLTF::import_scene(const String &p_path, uint
 Variant EditorSceneFormatImporterFBX2GLTF::get_option_visibility(const String &p_path, const String &p_scene_import_type,
 		const String &p_option, const HashMap<StringName, Variant> &p_options) {
 	// Remove all the FBX options except for 'fbx/importer' if the importer is fbx2gltf.
-	// These options are available only for ufbx.
-	if (p_option.begins_with("fbx/") && p_option != "fbx/importer" && p_options.has("fbx/importer") && int(p_options["fbx/importer"]) == EditorSceneFormatImporterUFBX::FBX_IMPORTER_FBX2GLTF) {
+	// These options are available only for the Assimp importer.
+	if (p_option.begins_with("fbx/") && p_option != "fbx/importer" && p_options.has("fbx/importer") && int(p_options["fbx/importer"]) == EditorSceneFormatImporterAssimp::FBX_IMPORTER_FBX2GLTF) {
 		return false;
 	}
 	return true;
@@ -145,6 +145,6 @@ void EditorSceneFormatImporterFBX2GLTF::get_import_options(const String &p_path,
 
 void EditorSceneFormatImporterFBX2GLTF::handle_compatibility_options(HashMap<StringName, Variant> &p_import_params) const {
 	if (!p_import_params.has("fbx/importer")) {
-		p_import_params["fbx/importer"] = EditorSceneFormatImporterUFBX::FBX_IMPORTER_UFBX;
+		p_import_params["fbx/importer"] = EditorSceneFormatImporterAssimp::FBX_IMPORTER_ASSIMP;
 	}
 }

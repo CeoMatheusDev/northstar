@@ -39,13 +39,13 @@
 
 #ifdef TOOLS_ENABLED
 #include "editor/editor_scene_importer_fbx2gltf.h"
-#include "editor/editor_scene_importer_ufbx.h"
+#include "editor/editor_scene_importer_assimp.h"
 //
 #include "core/config/project_settings.h"
 #include "editor/editor_node.h"
 
 static void _editor_init() {
-	Ref<EditorSceneFormatImporterUFBX> import_fbx;
+	Ref<EditorSceneFormatImporterAssimp> import_fbx;
 	import_fbx.instantiate();
 	ResourceImporterScene::add_scene_importer(import_fbx);
 
@@ -75,7 +75,7 @@ void initialize_fbx_module(ModuleInitializationLevel p_level) {
 
 #ifdef TOOLS_ENABLED
 	if (p_level == MODULE_INITIALIZATION_LEVEL_EDITOR) {
-		GDREGISTER_CLASS(EditorSceneFormatImporterUFBX);
+		GDREGISTER_CLASS(EditorSceneFormatImporterAssimp);
 
 		GLOBAL_DEF_RST_BASIC("filesystem/import/fbx2gltf/enabled", true);
 		GDREGISTER_CLASS(EditorSceneFormatImporterFBX2GLTF);

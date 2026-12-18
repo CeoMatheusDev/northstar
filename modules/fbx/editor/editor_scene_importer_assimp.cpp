@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  editor_scene_importer_ufbx.cpp                                        */
+/*  editor_scene_importer_assimp.cpp                                      */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             NORTHSTAR ENGINE                               */
@@ -28,7 +28,7 @@
 /* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
 /**************************************************************************/
 
-#include "editor_scene_importer_ufbx.h"
+#include "editor_scene_importer_assimp.h"
 
 #include "../fbx_document.h"
 #include "editor_scene_importer_fbx2gltf.h"
@@ -36,11 +36,11 @@
 #include "core/config/project_settings.h"
 #include "core/io/resource_importer.h"
 
-void EditorSceneFormatImporterUFBX::get_extensions(List<String> *r_extensions) const {
+void EditorSceneFormatImporterAssimp::get_extensions(List<String> *r_extensions) const {
 	r_extensions->push_back("fbx");
 }
 
-Node *EditorSceneFormatImporterUFBX::import_scene(const String &p_path, uint32_t p_flags,
+Node *EditorSceneFormatImporterAssimp::import_scene(const String &p_path, uint32_t p_flags,
 		const HashMap<StringName, Variant> &p_options,
 		List<String> *r_missing_deps, Error *r_err) {
 	// FIXME: Hack to work around GH-86309.
@@ -87,24 +87,24 @@ Node *EditorSceneFormatImporterUFBX::import_scene(const String &p_path, uint32_t
 	return fbx->generate_scene(state, state->get_bake_fps(), (bool)p_options["animation/trimming"], false);
 }
 
-Variant EditorSceneFormatImporterUFBX::get_option_visibility(const String &p_path, const String &p_scene_import_type,
+Variant EditorSceneFormatImporterAssimp::get_option_visibility(const String &p_path, const String &p_scene_import_type,
 		const String &p_option, const HashMap<StringName, Variant> &p_options) {
 	return true;
 }
 
-void EditorSceneFormatImporterUFBX::get_import_options(const String &p_path,
+void EditorSceneFormatImporterAssimp::get_import_options(const String &p_path,
 		List<ResourceImporter::ImportOption> *r_options) {
 	// Returns all the options when path is empty because that means it's for the Project Settings.
 	if (p_path.is_empty() || p_path.has_extension("fbx")) {
-		r_options->push_back(ResourceImporterScene::ImportOption(PropertyInfo(Variant::INT, "fbx/importer", PROPERTY_HINT_ENUM, "ufbx,FBX2glTF"), FBX_IMPORTER_UFBX));
+		r_options->push_back(ResourceImporterScene::ImportOption(PropertyInfo(Variant::INT, "fbx/importer", PROPERTY_HINT_ENUM, "Assimp,FBX2glTF"), FBX_IMPORTER_ASSIMP));
 		r_options->push_back(ResourceImporterScene::ImportOption(PropertyInfo(Variant::BOOL, "fbx/allow_geometry_helper_nodes"), false));
 		r_options->push_back(ResourceImporterScene::ImportOption(PropertyInfo(Variant::INT, "fbx/embedded_image_handling", PROPERTY_HINT_ENUM, "Discard All Textures,Extract Textures,Embed as Basis Universal,Embed as Uncompressed", PROPERTY_USAGE_DEFAULT | PROPERTY_USAGE_UPDATE_ALL_IF_MODIFIED), FBXState::HANDLE_BINARY_IMAGE_MODE_EXTRACT_TEXTURES));
 		r_options->push_back(ResourceImporterScene::ImportOption(PropertyInfo(Variant::INT, "fbx/naming_version", PROPERTY_HINT_ENUM, "Northstar 4.0 or 4.1,Northstar 4.2 to 4.4,Northstar 4.5 or later"), 2));
 	}
 }
 
-void EditorSceneFormatImporterUFBX::handle_compatibility_options(HashMap<StringName, Variant> &p_import_params) const {
+void EditorSceneFormatImporterAssimp::handle_compatibility_options(HashMap<StringName, Variant> &p_import_params) const {
 	if (!p_import_params.has("fbx/importer")) {
-		p_import_params["fbx/importer"] = EditorSceneFormatImporterUFBX::FBX_IMPORTER_FBX2GLTF;
+		p_import_params["fbx/importer"] = EditorSceneFormatImporterAssimp::FBX_IMPORTER_FBX2GLTF;
 	}
 }

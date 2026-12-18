@@ -79,20 +79,26 @@ Files extracted from upstream source:
 Integration:
 
 - Git submodule `thirdparty/Assimp`, pinned to the version above (post v6.0.6).
-  Chosen replacement for `ufbx` in model import (see the migration table in the
-  "Ave" section); the importer module work is a separate step.
-- Sources: `code/Common`, `code/Material`, `code/PostProcessing` and the
-  per-format importers in `code/AssetLib`. Compile with `include/`, `code/`,
-  `contrib/` and the bundled contrib libraries (`pugixml`, `utf8cpp`,
-  `rapidjson`, `clipper`, `earcut-hpp`, `poly2tri`, `openddlparser`, `unzip`,
-  `zip`, `stb`) on the include path, `RAPIDJSON_HAS_STDSTRING=1`, and a
-  generated `assimp/config.h` (from `include/assimp/config.h.in`; only
-  `ASSIMP_DOUBLE_PRECISION` is conditional). Use the engine's bundled
-  `thirdparty/zlib` for compression. `code/Common/Version.cpp` expects the
-  CMake-generated `revision.h`; the USD importer needs the `contrib/tinyusdz`
-  nested submodule and can be disabled with `ASSIMP_BUILD_NO_USD_IMPORTER`.
-- Validated with 104 clean source compiles: core, material, post-processing
-  and the Obj, glTF, glTF2 and Collada importers.
+  Replaces `ufbx` in model import (see the migration table in the "Ave"
+  section); `modules/fbx` now builds this submodule and converts FBX files to
+  GLB in memory, feeding the GLTF document pipeline (the FBX2glTF tool
+  importer remains available in the editor).
+- Sources: `code/Common`, `code/Material`, `code/PostProcessing`, the FBX
+  importer in `code/AssetLib/FBX`, the glTF2 importer/exporter in
+  `code/AssetLib/glTF2`, `code/Geometry/GeometryUtils.cpp`,
+  `code/CApi/CInterfaceIOWrapper.cpp` and `contrib/unzip`. Compile with
+  `include/`, `code/`, `contrib/` and the bundled contrib libraries (`pugixml`,
+  `utf8cpp`, `rapidjson`, `clipper`, `earcut-hpp`, `poly2tri`, `openddlparser`,
+  `unzip`, `zip`, `stb`) on the include path, `RAPIDJSON_HAS_STDSTRING=1`, and
+  generated `assimp/config.h`/`assimp/revision.h` shims (provided in
+  `modules/fbx/assimp_shims`). Use the engine's bundled `thirdparty/zlib` for
+  compression. All importers but FBX and glTF2 and all exporters but glTF2 are
+  disabled with `ASSIMP_BUILD_NO_*` defines (see `modules/fbx/SCsub`); the USD
+  importer also needs the `contrib/tinyusdz` nested submodule and stays
+  disabled.
+- Validated with 88 clean source compiles and a self-contained link of the
+  module source set (zlib and libm aside): core, material, post-processing,
+  FBX importer and the glTF2 importer/exporter.
 
 
 ## astcenc
@@ -1534,7 +1540,9 @@ Integration:
 
 Integration:
 
-- Git submodule `thirdparty/ufbx`, pinned to the version above. `modules/fbx/SCsub` builds `ufbx.c`.
+- Git submodule `thirdparty/ufbx`, pinned to the version above. Superseded by
+  the `Assimp` submodule: `modules/fbx` now builds `thirdparty/Assimp` instead
+  of `ufbx.c`; the submodule is kept for reference.
 
 
 ## vhacd
