@@ -52,3 +52,6 @@
 [submodule "Filament"]
 	path = thirdparty/Filament
 	url = https://github.com/google/filament.git
+[submodule "slang"]
+	path = thirdparty/slang
+	url = https://github.com/shader-slang/slang.git

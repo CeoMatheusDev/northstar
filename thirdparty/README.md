@@ -1332,6 +1332,32 @@ Patches:
 - `0007-fix-linux-getenv-unsafe.patch` ([GH-124017](https://github.com/northstarengine/northstar/pull/124017))
 
 
+## slang
+
+- Upstream: https://github.com/shader-slang/slang
+- Version: git (83e26843e3081f390e79f5271c5124e0b1f41ca0, 2026)
+- License: Apache 2.0 WITH LLVM-exception
+
+Integration:
+
+- Git submodule `thirdparty/slang`, pinned to the version above (post
+  v2026.24.1).
+- The compiler libraries are `source/core`, `source/compiler-core` and
+  `source/slang` (the front end and emitter proper), with public headers in
+  `include/` and fiddle-generated code checked in under `generated/source`.
+  Compile as C++20 with `include/`, `source/`, `generated/source` and the repo
+  root on the include path plus a generated `slang-tag-version.h` (from
+  `slang-tag-version.h.in`).
+- The `external/` dependencies are nested submodules (unordered_dense, miniz,
+  lz4, fast_float, spirv-headers, dxc, glslang, ...). With those fetched, the
+  DXC and Tint interop adapters (`slang-dxc-compiler.cpp`,
+  `slang-tint-compiler.cpp`) additionally need the WSL stub headers of the
+  pinned `external/dxc` and the `slang-tint-headers` pin respectively and are
+  excluded from the validation below.
+- Validated with 102 clean source compiles: `source/core` and
+  `source/compiler-core` (interop adapters excluded as above).
+
+
 ## smaa
 
 - Upstream: https://github.com/iryoku/smaa
