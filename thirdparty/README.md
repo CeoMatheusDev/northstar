@@ -325,6 +325,22 @@ Patches:
 - `0001-remove-bc7enc.patch` ([GH-101362](https://github.com/northstarengine/northstar/pull/101362))
 
 
+## FidelityFX-CACAO
+
+- Upstream: https://github.com/GPUOpen-Effects/FidelityFX-CACAO
+- Version: 1.2 (0ddca95e6714727a252ead345591ca8f2598f261, 2021)
+- License: MIT
+
+Integration:
+
+- Git submodule `thirdparty/FidelityFX-CACAO`, pinned to the version above.
+- The library is `ffx-cacao/src` (`ffx_cacao.cpp`, `ffx_cacao_impl.cpp`) with
+  `ffx-cacao/inc` and `ffx-cacao/src` on the include path; the compute shaders
+  are `ffx-cacao/src/ffx_cacao.hlsl` and `ffx_cacao_bindings.hlsl` (SPIR-V
+  build script `build_shaders_spirv.bat` is provided upstream). The `sample/`
+  folder is upstream's integration sample and is not part of the engine build.
+
+
 ## fonts
 
 - `DroidSansFallback.woff2`:

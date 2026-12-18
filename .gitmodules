@@ -34,3 +34,6 @@
 [submodule "KTX-Software"]
 	path = thirdparty/KTX-Software
 	url = https://github.com/KhronosGroup/KTX-Software.git
+[submodule "FidelityFX-CACAO"]
+	path = thirdparty/FidelityFX-CACAO
+	url = https://github.com/GPUOpen-Effects/FidelityFX-CACAO.git
