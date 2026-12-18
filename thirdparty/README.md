@@ -1146,17 +1146,23 @@ Files extracted from upstream source:
 - Textures generated using the Python scripts in the `Scripts` folder
 
 
-## spirv-cross
+## SPIRV-Cross
 
 - Upstream: https://github.com/KhronosGroup/SPIRV-Cross
-- Version: vulkan-sdk-1.4.335.0 (fb0c1a307cca4b4a9d891837bf4c44d17fe2d324, 2025)
+- Version: git (41c2648c7d1d45b9c97922af2f6ad75e26802c29, 2026)
 - License: Apache 2.0
 
-Files extracted from upstream source:
+Integration:
 
-- All `.cpp`, `.hpp` and `.h` files, minus `main.cpp`, `spirv.h*`, `spirv_cross_c.*`, `spirv_hlsl.*`, `spirv_cpp.*`
-- `include/` folder
-- `LICENSE` and `LICENSES/` folder, minus `CC-BY-4.0.txt`
+- Git submodule `thirdparty/SPIRV-Cross`, pinned to the version above. This
+  replaces the previously vendored subset (archived in `thirdparty/Ave`).
+- `drivers/metal/SCsub` builds `spirv_cfg.cpp`, `spirv_cross.cpp`,
+  `spirv_parser.cpp`, `spirv_msl.cpp`, `spirv_reflect.cpp`, `spirv_glsl.cpp`,
+  `spirv_cross_parsed_ir.cpp` and `spirv_cross_util.cpp`, with the repository
+  root, `include/` and the `spirv-headers` unified1 headers on the include
+  path. The Apple platform builds (`macos`, `ios`, `visionos`) add
+  `thirdparty/SPIRV-Cross` to their include path for the Metal shader
+  translation.
 
 Versions of this SDK do not have to match the `vulkan` section, as this SDK is required
 to generate Metal source from Vulkan SPIR-V.

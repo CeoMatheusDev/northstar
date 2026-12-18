@@ -16,3 +16,6 @@
 [submodule "RecastNavigation"]
 	path = thirdparty/RecastNavigation
 	url = https://github.com/recastnavigation/recastnavigation.git
+[submodule "SPIRV-Cross"]
+	path = thirdparty/SPIRV-Cross
+	url = https://github.com/KhronosGroup/SPIRV-Cross.git
