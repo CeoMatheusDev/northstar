@@ -1,0 +1,40 @@
+name: Build northstar-cpp
+description: Build northstar-cpp with the provided options.
+
+inputs:
+  bin:
+    description: Path to the Northstar binary.
+    required: true
+    type: string
+  scons-flags:
+    description: Additional SCons flags.
+    type: string
+  scons-cache:
+    description: The SCons cache path.
+    default: ${{ github.workspace }}/.scons_cache/
+    type: string
+  northstar-cpp-branch:
+    description: The northstar-cpp branch.
+    default: master
+    type: string
+
+runs:
+  using: composite
+  steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        submodules: recursive
+        repository: northstarengine/northstar-cpp
+        ref: ${{ inputs.northstar-cpp-branch }}
+        path: northstar-cpp
+
+    - name: Extract API
+      shell: sh
+      run: ${{ inputs.bin }} --headless --dump-gdextension-interface --dump-extension-api
+
+    - name: SCons Build
+      shell: sh
+      env:
+        SCONS_CACHE: ${{ inputs.scons-cache }}
+      run: scons --directory=./northstar-cpp/test "gdextension_dir=${{ github.workspace }}" ${{ inputs.scons-flags }}

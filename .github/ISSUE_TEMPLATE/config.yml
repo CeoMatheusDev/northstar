@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Northstar proposals
+    url: https://github.com/northstarengine/northstar-proposals
+    about: Please submit feature proposals on the Northstar proposals repository, not here.
+
+  - name: Northstar documentation repository
+    url: https://github.com/northstarengine/northstar-docs
+    about: Please report issues with documentation on the Northstar documentation repository, not here.
+
+  - name: Northstar community channels
+    url: https://northstarengine.org/community
+    about: Please ask for technical support on one of the other community channels, not here.

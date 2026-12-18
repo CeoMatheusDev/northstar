@@ -1,0 +1,20 @@
+name: Test Northstar project converter
+description: Test the Northstar project converter.
+
+inputs:
+  bin:
+    description: The path to the Northstar executable
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Test 3-to-4 conversion
+      shell: sh
+      run: |
+        mkdir converter_test
+        cd converter_test
+        touch project.northstar
+        ../${{ inputs.bin }} --headless --validate-conversion-3to4
+        cd ..
+        rm converter_test -rf

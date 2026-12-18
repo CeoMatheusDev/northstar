@@ -1,0 +1,525 @@
+# Lines starting with '#' are comments.
+# Each line is a file pattern followed by one or more owners.
+# Owners can be @users, @org/teams or emails.
+
+# Root
+
+/.github/                                     @northstarengine/buildsystem
+/*                                            @northstarengine/buildsystem
+
+# Core
+
+/core/                                        @northstarengine/core
+/core/**/*.py                                 @northstarengine/core @northstarengine/buildsystem
+/core/**/SCsub                                @northstarengine/core @northstarengine/buildsystem
+/core/crypto/                                 @northstarengine/network
+/core/crypto/**/SCsub                         @northstarengine/network @northstarengine/buildsystem
+/core/debugger/                               @northstarengine/debugger
+/core/debugger/**/SCsub                       @northstarengine/debugger @northstarengine/buildsystem
+/core/extension/                              @northstarengine/gdextension
+/core/extension/**/*.py                       @northstarengine/gdextension @northstarengine/buildsystem
+/core/extension/**/SCsub                      @northstarengine/gdextension @northstarengine/buildsystem
+/core/input/                                  @northstarengine/input
+/core/input/**/*.py                           @northstarengine/input @northstarengine/buildsystem
+/core/input/**/SCsub                          @northstarengine/input @northstarengine/buildsystem
+
+# Doc
+
+/doc/                                         @northstarengine/documentation
+/doc/tools/                                   @northstarengine/documentation @northstarengine/buildsystem
+/doc/translations/                            @northstarengine/i18n
+
+# Drivers
+
+## Audio
+/drivers/alsa/                                @northstarengine/audio
+/drivers/alsa/**/SCsub                        @northstarengine/audio @northstarengine/buildsystem
+/drivers/alsamidi/                            @northstarengine/audio
+/drivers/alsamidi/**/SCsub                    @northstarengine/audio @northstarengine/buildsystem
+/drivers/coreaudio/                           @northstarengine/audio
+/drivers/coreaudio/**/SCsub                   @northstarengine/audio @northstarengine/buildsystem
+/drivers/coremidi/                            @northstarengine/audio
+/drivers/coremidi/**/SCsub                    @northstarengine/audio @northstarengine/buildsystem
+/drivers/pulseaudio/                          @northstarengine/audio
+/drivers/pulseaudio/**/SCsub                  @northstarengine/audio @northstarengine/buildsystem
+/drivers/wasapi/                              @northstarengine/audio
+/drivers/wasapi/**/SCsub                      @northstarengine/audio @northstarengine/buildsystem
+/drivers/winmidi/                             @northstarengine/audio
+/drivers/winmidi/**/SCsub                     @northstarengine/audio @northstarengine/buildsystem
+/drivers/xaudio2/                             @northstarengine/audio
+/drivers/xaudio2/**/SCsub                     @northstarengine/audio @northstarengine/buildsystem
+
+## Input
+/drivers/sdl/                                 @northstarengine/input
+/drivers/sdl/**/SCsub                         @northstarengine/input @northstarengine/buildsystem
+
+## Rendering
+/drivers/d3d12/                               @northstarengine/rendering
+/drivers/d3d12/**/SCsub                       @northstarengine/rendering @northstarengine/buildsystem
+/drivers/egl/                                 @northstarengine/rendering
+/drivers/egl/**/SCsub                         @northstarengine/rendering @northstarengine/buildsystem
+/drivers/gl_context/                          @northstarengine/rendering
+/drivers/gl_context/**/SCsub                  @northstarengine/rendering @northstarengine/buildsystem
+/drivers/gles3/                               @northstarengine/rendering
+/drivers/gles3/**/SCsub                       @northstarengine/rendering @northstarengine/buildsystem
+/drivers/metal/                               @northstarengine/rendering
+/drivers/metal/**/SCsub                       @northstarengine/rendering @northstarengine/buildsystem
+/drivers/vulkan/                              @northstarengine/rendering
+/drivers/vulkan/**/SCsub                      @northstarengine/rendering @northstarengine/buildsystem
+
+## OS
+/drivers/apple/                               @northstarengine/macos @northstarengine/ios
+/drivers/apple/**/SCsub                       @northstarengine/macos @northstarengine/ios @northstarengine/buildsystem
+/drivers/apple_embedded/                      @northstarengine/ios
+/drivers/apple_embedded/**/SCsub              @northstarengine/ios @northstarengine/buildsystem
+/drivers/unix/                                @northstarengine/linux-bsd
+/drivers/unix/**/SCsub                        @northstarengine/linux-bsd @northstarengine/buildsystem
+/drivers/windows/                             @northstarengine/windows
+/drivers/windows/**/SCsub                     @northstarengine/windows @northstarengine/buildsystem
+
+## Misc
+/drivers/register_driver_types.*              @northstarengine/buildsystem
+/drivers/SCsub                                @northstarengine/buildsystem
+/drivers/accesskit/                           @northstarengine/buildsystem
+/drivers/backtrace/                           @northstarengine/buildsystem
+/drivers/png/                                 @northstarengine/asset-pipeline
+/drivers/png/**/SCsub                         @northstarengine/asset-pipeline @northstarengine/buildsystem
+
+# Editor
+
+/editor/                                      @northstarengine/editor
+/editor/**/*.py                               @northstarengine/editor @northstarengine/buildsystem
+/editor/**/SCsub                              @northstarengine/editor @northstarengine/buildsystem
+/editor/animation/                            @northstarengine/editor @northstarengine/animation
+/editor/animation/**/SCsub                    @northstarengine/editor @northstarengine/animation @northstarengine/buildsystem
+/editor/audio/                                @northstarengine/editor @northstarengine/audio
+/editor/audio/**/SCsub                        @northstarengine/editor @northstarengine/audio @northstarengine/buildsystem
+/editor/debugger/                             @northstarengine/editor @northstarengine/debugger
+/editor/debugger/**/SCsub                     @northstarengine/editor @northstarengine/debugger @northstarengine/buildsystem
+/editor/doc/                                  @northstarengine/editor @northstarengine/documentation
+/editor/doc/**/SCsub                          @northstarengine/editor @northstarengine/documentation @northstarengine/buildsystem
+/editor/gui/                                  @northstarengine/editor @northstarengine/gui-nodes
+/editor/gui/**/SCsub                          @northstarengine/editor @northstarengine/gui-nodes @northstarengine/buildsystem
+/editor/import/                               @northstarengine/editor @northstarengine/asset-pipeline
+/editor/import/**/SCsub                       @northstarengine/editor @northstarengine/asset-pipeline @northstarengine/buildsystem
+/editor/scene/2d/                             @northstarengine/editor @northstarengine/2d-nodes
+/editor/scene/2d/**/SCsub                     @northstarengine/editor @northstarengine/2d-nodes @northstarengine/buildsystem
+/editor/scene/2d/physics/                     @northstarengine/editor @northstarengine/physics
+/editor/scene/2d/physics/**/SCsub             @northstarengine/editor @northstarengine/physics @northstarengine/buildsystem
+/editor/scene/3d/                             @northstarengine/editor @northstarengine/3d-nodes
+/editor/scene/3d/**/SCsub                     @northstarengine/editor @northstarengine/3d-nodes @northstarengine/buildsystem
+/editor/scene/3d/physics/                     @northstarengine/editor @northstarengine/physics
+/editor/scene/3d/physics/**/SCsub             @northstarengine/editor @northstarengine/physics @northstarengine/buildsystem
+/editor/scene/gui/                            @northstarengine/editor @northstarengine/gui-nodes
+/editor/scene/gui/**/SCsub                    @northstarengine/editor @northstarengine/gui-nodes @northstarengine/buildsystem
+/editor/script/                               @northstarengine/editor @northstarengine/script-editor
+/editor/script/**/SCsub                       @northstarengine/editor @northstarengine/script-editor @northstarengine/buildsystem
+/editor/shader/                               @northstarengine/editor @northstarengine/script-editor @northstarengine/shaders
+/editor/shader/**/SCsub                       @northstarengine/editor @northstarengine/script-editor @northstarengine/shaders @northstarengine/buildsystem
+/editor/themes/                               @northstarengine/editor @northstarengine/gui-nodes
+/editor/themes/**/*.py                        @northstarengine/editor @northstarengine/gui-nodes @northstarengine/buildsystem
+/editor/themes/**/SCsub                       @northstarengine/editor @northstarengine/gui-nodes @northstarengine/buildsystem
+/editor/translations/                         @northstarengine/editor @northstarengine/i18n
+/editor/translations/**/SCsub                 @northstarengine/editor @northstarengine/i18n @northstarengine/buildsystem
+
+# Main
+
+/main/                                        @northstarengine/core
+/main/**/*.py                                 @northstarengine/core @northstarengine/buildsystem
+/main/**/SCsub                                @northstarengine/core @northstarengine/buildsystem
+
+# Misc
+
+/misc/                                        @northstarengine/buildsystem
+/misc/extension_api_validation/               @northstarengine/gdextension @northstarengine/dotnet
+
+# Modules
+
+## Audio (+ video)
+/modules/interactive_music/                   @northstarengine/audio
+/modules/interactive_music/**/*.py            @northstarengine/audio @northstarengine/buildsystem
+/modules/interactive_music/**/SCsub           @northstarengine/audio @northstarengine/buildsystem
+/modules/interactive_music/doc_classes/       @northstarengine/audio @northstarengine/documentation
+/modules/interactive_music/editor/            @northstarengine/audio @northstarengine/editor
+/modules/mp3/                                 @northstarengine/audio
+/modules/mp3/**/*.py                          @northstarengine/audio @northstarengine/buildsystem
+/modules/mp3/**/SCsub                         @northstarengine/audio @northstarengine/buildsystem
+/modules/mp3/doc_classes/                     @northstarengine/audio @northstarengine/documentation
+/modules/mp3/editor/                          @northstarengine/audio @northstarengine/editor
+/modules/ogg/                                 @northstarengine/audio
+/modules/ogg/**/*.py                          @northstarengine/audio @northstarengine/buildsystem
+/modules/ogg/**/SCsub                         @northstarengine/audio @northstarengine/buildsystem
+/modules/ogg/doc_classes/                     @northstarengine/audio @northstarengine/documentation
+/modules/theora/                              @northstarengine/audio
+/modules/theora/**/*.py                       @northstarengine/audio @northstarengine/buildsystem
+/modules/theora/**/SCsub                      @northstarengine/audio @northstarengine/buildsystem
+/modules/theora/doc_classes/                  @northstarengine/audio @northstarengine/documentation
+/modules/theora/editor/                       @northstarengine/audio @northstarengine/editor
+/modules/vorbis/                              @northstarengine/audio
+/modules/vorbis/**/*.py                       @northstarengine/audio @northstarengine/buildsystem
+/modules/vorbis/**/SCsub                      @northstarengine/audio @northstarengine/buildsystem
+/modules/vorbis/doc_classes/                  @northstarengine/audio @northstarengine/documentation
+/modules/vorbis/editor/                       @northstarengine/audio @northstarengine/editor
+
+## Import
+/modules/astcenc/                             @northstarengine/asset-pipeline
+/modules/astcenc/**/*.py                      @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/astcenc/**/SCsub                     @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/basis_universal/                     @northstarengine/asset-pipeline
+/modules/basis_universal/**/*.py              @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/basis_universal/**/SCsub             @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/bcdec/                               @northstarengine/asset-pipeline
+/modules/bcdec/**/*.py                        @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/bcdec/**/SCsub                       @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/betsy/                               @northstarengine/asset-pipeline
+/modules/betsy/**/*.py                        @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/betsy/**/SCsub                       @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/bmp/                                 @northstarengine/asset-pipeline
+/modules/bmp/**/*.py                          @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/bmp/**/SCsub                         @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/cvtt/                                @northstarengine/asset-pipeline
+/modules/cvtt/**/*.py                         @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/cvtt/**/SCsub                        @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/dds/                                 @northstarengine/asset-pipeline
+/modules/dds/**/*.py                          @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/dds/**/SCsub                         @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/dds/tests/                           @northstarengine/asset-pipeline @northstarengine/tests
+/modules/etcpak/                              @northstarengine/asset-pipeline
+/modules/etcpak/**/*.py                       @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/etcpak/**/SCsub                      @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/fbx/                                 @northstarengine/asset-pipeline
+/modules/fbx/**/*.py                          @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/fbx/**/SCsub                         @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/fbx/doc_classes/                     @northstarengine/asset-pipeline @northstarengine/documentation
+/modules/fbx/editor/                          @northstarengine/asset-pipeline @northstarengine/editor
+/modules/gltf/                                @northstarengine/asset-pipeline
+/modules/gltf/**/*.py                         @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/gltf/**/SCsub                        @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/gltf/doc_classes/                    @northstarengine/asset-pipeline @northstarengine/documentation
+/modules/gltf/editor/                         @northstarengine/asset-pipeline @northstarengine/editor
+/modules/gltf/tests/                          @northstarengine/asset-pipeline @northstarengine/tests
+/modules/hdr/                                 @northstarengine/asset-pipeline
+/modules/hdr/**/*.py                          @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/hdr/**/SCsub                         @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/jpg/                                 @northstarengine/asset-pipeline
+/modules/jpg/**/*.py                          @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/jpg/**/SCsub                         @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/ktx/                                 @northstarengine/asset-pipeline
+/modules/ktx/**/*.py                          @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/ktx/**/SCsub                         @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/svg/                                 @northstarengine/asset-pipeline
+/modules/svg/**/*.py                          @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/svg/**/SCsub                         @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/tga/                                 @northstarengine/asset-pipeline
+/modules/tga/**/*.py                          @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/tga/**/SCsub                         @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/tinyexr/                             @northstarengine/asset-pipeline
+/modules/tinyexr/**/*.py                      @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/tinyexr/**/SCsub                     @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/webp/                                @northstarengine/asset-pipeline
+/modules/webp/**/*.py                         @northstarengine/asset-pipeline @northstarengine/buildsystem
+/modules/webp/**/SCsub                        @northstarengine/asset-pipeline @northstarengine/buildsystem
+
+## Network
+/modules/enet/                                @northstarengine/network
+/modules/enet/**/*.py                         @northstarengine/network @northstarengine/buildsystem
+/modules/enet/**/SCsub                        @northstarengine/network @northstarengine/buildsystem
+/modules/enet/doc_classes/                    @northstarengine/network @northstarengine/documentation
+/modules/enet/tests/                          @northstarengine/network @northstarengine/tests
+/modules/mbedtls/                             @northstarengine/network
+/modules/mbedtls/**/*.py                      @northstarengine/network @northstarengine/buildsystem
+/modules/mbedtls/**/SCsub                     @northstarengine/network @northstarengine/buildsystem
+/modules/mbedtls/tests/                       @northstarengine/network @northstarengine/tests
+/modules/multiplayer/                         @northstarengine/network
+/modules/multiplayer/**/*.py                  @northstarengine/network @northstarengine/buildsystem
+/modules/multiplayer/**/SCsub                 @northstarengine/network @northstarengine/buildsystem
+/modules/multiplayer/doc_classes/             @northstarengine/network @northstarengine/documentation
+/modules/multiplayer/editor/                  @northstarengine/network @northstarengine/editor
+/modules/multiplayer/tests/                   @northstarengine/network @northstarengine/tests
+/modules/upnp/                                @northstarengine/network
+/modules/upnp/**/*.py                         @northstarengine/network @northstarengine/buildsystem
+/modules/upnp/**/SCsub                        @northstarengine/network @northstarengine/buildsystem
+/modules/upnp/doc_classes/                    @northstarengine/network @northstarengine/documentation
+/modules/webrtc/                              @northstarengine/network
+/modules/webrtc/**/*.py                       @northstarengine/network @northstarengine/buildsystem
+/modules/webrtc/**/SCsub                      @northstarengine/network @northstarengine/buildsystem
+/modules/webrtc/doc_classes/                  @northstarengine/network @northstarengine/documentation
+/modules/websocket/                           @northstarengine/network
+/modules/websocket/**/*.py                    @northstarengine/network @northstarengine/buildsystem
+/modules/websocket/**/SCsub                   @northstarengine/network @northstarengine/buildsystem
+/modules/websocket/doc_classes/               @northstarengine/network @northstarengine/documentation
+/modules/websocket/editor/                    @northstarengine/network @northstarengine/editor
+
+## Physics
+/modules/northstar_physics_2d/                    @northstarengine/physics
+/modules/northstar_physics_2d/**/*.py             @northstarengine/physics @northstarengine/buildsystem
+/modules/northstar_physics_2d/**/SCsub            @northstarengine/physics @northstarengine/buildsystem
+/modules/northstar_physics_3d/                    @northstarengine/physics
+/modules/northstar_physics_3d/**/*.py             @northstarengine/physics @northstarengine/buildsystem
+/modules/northstar_physics_3d/**/SCsub            @northstarengine/physics @northstarengine/buildsystem
+/modules/jolt_physics/                        @northstarengine/physics @northstarengine/jolt-physics
+/modules/jolt_physics/**/*.py                 @northstarengine/physics @northstarengine/jolt-physics @northstarengine/buildsystem
+/modules/jolt_physics/**/SCsub                @northstarengine/physics @northstarengine/jolt-physics @northstarengine/buildsystem
+
+## Rendering
+/modules/glslang/                             @northstarengine/rendering
+/modules/glslang/**/*.py                      @northstarengine/rendering @northstarengine/buildsystem
+/modules/glslang/**/SCsub                     @northstarengine/rendering @northstarengine/buildsystem
+/modules/lightmapper_rd/                      @northstarengine/rendering
+/modules/lightmapper_rd/**/*.py               @northstarengine/rendering @northstarengine/buildsystem
+/modules/lightmapper_rd/**/SCsub              @northstarengine/rendering @northstarengine/buildsystem
+/modules/meshoptimizer/                       @northstarengine/rendering
+/modules/meshoptimizer/**/*.py                @northstarengine/rendering @northstarengine/buildsystem
+/modules/meshoptimizer/**/SCsub               @northstarengine/rendering @northstarengine/buildsystem
+/modules/raycast/                             @northstarengine/rendering
+/modules/raycast/**/*.py                      @northstarengine/rendering @northstarengine/buildsystem
+/modules/raycast/**/SCsub                     @northstarengine/rendering @northstarengine/buildsystem
+/modules/texture_streaming/                   @northstarengine/rendering
+/modules/texture_streaming/**/*.py            @northstarengine/rendering @northstarengine/buildsystem
+/modules/texture_streaming/**/SCsub           @northstarengine/rendering @northstarengine/buildsystem
+/modules/vhacd/                               @northstarengine/rendering
+/modules/vhacd/**/*.py                        @northstarengine/rendering @northstarengine/buildsystem
+/modules/vhacd/**/SCsub                       @northstarengine/rendering @northstarengine/buildsystem
+/modules/visual_shader/                       @northstarengine/shaders
+/modules/visual_shader/**/*.py                @northstarengine/shaders @northstarengine/buildsystem
+/modules/visual_shader/**/SCsub               @northstarengine/shaders @northstarengine/buildsystem
+/modules/visual_shader/doc_classes/           @northstarengine/shaders @northstarengine/documentation
+/modules/visual_shader/editor/                @northstarengine/shaders @northstarengine/editor
+/modules/visual_shader/tests/                 @northstarengine/shaders @northstarengine/tests
+/modules/xatlas_unwrap/                       @northstarengine/rendering
+/modules/xatlas_unwrap/**/*.py                @northstarengine/rendering @northstarengine/buildsystem
+/modules/xatlas_unwrap/**/SCsub               @northstarengine/rendering @northstarengine/buildsystem
+
+## Scripting
+/modules/gdscript/                            @northstarengine/gdscript
+/modules/gdscript/**/*.py                     @northstarengine/gdscript @northstarengine/buildsystem
+/modules/gdscript/**/SCsub                    @northstarengine/gdscript @northstarengine/buildsystem
+/modules/gdscript/doc_classes/                @northstarengine/gdscript @northstarengine/documentation
+/modules/gdscript/editor/                     @northstarengine/gdscript @northstarengine/editor
+/modules/gdscript/editor/**/SCsub             @northstarengine/gdscript @northstarengine/editor @northstarengine/buildsystem
+/modules/gdscript/tests/                      @northstarengine/gdscript @northstarengine/tests
+/modules/jsonrpc/                             @northstarengine/gdscript @northstarengine/network
+/modules/jsonrpc/**/*.py                      @northstarengine/gdscript @northstarengine/network @northstarengine/buildsystem
+/modules/jsonrpc/**/SCsub                     @northstarengine/gdscript @northstarengine/network @northstarengine/buildsystem
+/modules/jsonrpc/tests/                       @northstarengine/gdscript @northstarengine/network @northstarengine/tests
+/modules/mono/                                @northstarengine/dotnet
+/modules/mono/**/*.py                         @northstarengine/dotnet @northstarengine/buildsystem
+/modules/mono/**/SCsub                        @northstarengine/dotnet @northstarengine/buildsystem
+/modules/mono/doc_classes/                    @northstarengine/dotnet @northstarengine/documentation
+/modules/mono/editor/                         @northstarengine/dotnet @northstarengine/editor
+/modules/mono/editor/**/SCsub                 @northstarengine/dotnet @northstarengine/editor @northstarengine/buildsystem
+
+## Text
+/modules/freetype/                            @northstarengine/buildsystem
+/modules/msdfgen/                             @northstarengine/buildsystem
+/modules/text_server_adv/                     @northstarengine/gui-nodes
+/modules/text_server_adv/**/*.py              @northstarengine/gui-nodes @northstarengine/buildsystem
+/modules/text_server_adv/**/SCsub             @northstarengine/gui-nodes @northstarengine/buildsystem
+/modules/text_server_adv/doc_classes/         @northstarengine/gui-nodes @northstarengine/documentation
+/modules/text_server_fb/                      @northstarengine/gui-nodes
+/modules/text_server_fb/**/*.py               @northstarengine/gui-nodes @northstarengine/buildsystem
+/modules/text_server_fb/**/SCsub              @northstarengine/gui-nodes @northstarengine/buildsystem
+/modules/text_server_fb/doc_classes/          @northstarengine/gui-nodes @northstarengine/documentation
+
+## XR
+/modules/camera/                              @northstarengine/xr
+/modules/camera/**/*.py                       @northstarengine/xr @northstarengine/buildsystem
+/modules/camera/**/SCsub                      @northstarengine/xr @northstarengine/buildsystem
+/modules/mobile_vr/                           @northstarengine/xr
+/modules/mobile_vr/**/*.py                    @northstarengine/xr @northstarengine/buildsystem
+/modules/mobile_vr/**/SCsub                   @northstarengine/xr @northstarengine/buildsystem
+/modules/mobile_vr/doc_classes/               @northstarengine/xr @northstarengine/documentation
+/modules/openxr/                              @northstarengine/xr
+/modules/openxr/**/*.py                       @northstarengine/xr @northstarengine/buildsystem
+/modules/openxr/**/SCsub                      @northstarengine/xr @northstarengine/buildsystem
+/modules/openxr/doc_classes/                  @northstarengine/xr @northstarengine/documentation
+/modules/openxr/editor/                       @northstarengine/xr @northstarengine/editor
+/modules/openxr/editor/**/SCsub               @northstarengine/xr @northstarengine/editor @northstarengine/buildsystem
+/modules/visionos_xr/                         @northstarengine/xr
+/modules/visionos_xr/**/*.py                  @northstarengine/xr @northstarengine/buildsystem
+/modules/visionos_xr/**/SCsub                 @northstarengine/xr @northstarengine/buildsystem
+/modules/visionos_xr/doc_classes/             @northstarengine/xr @northstarengine/documentation
+/modules/webxr/                               @northstarengine/xr
+/modules/webxr/**/*.py                        @northstarengine/xr @northstarengine/buildsystem
+/modules/webxr/**/SCsub                       @northstarengine/xr @northstarengine/buildsystem
+/modules/webxr/doc_classes/                   @northstarengine/xr @northstarengine/documentation
+
+## Misc
+/modules/*.py                                 @northstarengine/buildsystem
+/modules/register_module_types.*              @northstarengine/buildsystem
+/modules/SCsub                                @northstarengine/buildsystem
+/modules/csg/                                 @northstarengine/3d-nodes
+/modules/csg/**/*.py                          @northstarengine/3d-nodes @northstarengine/buildsystem
+/modules/csg/**/SCsub                         @northstarengine/3d-nodes @northstarengine/buildsystem
+/modules/csg/doc_classes/                     @northstarengine/3d-nodes @northstarengine/documentation
+/modules/csg/editor/                          @northstarengine/3d-nodes @northstarengine/editor
+/modules/csg/tests/                           @northstarengine/3d-nodes @northstarengine/tests
+/modules/gridmap/                             @northstarengine/3d-nodes
+/modules/gridmap/**/*.py                      @northstarengine/3d-nodes @northstarengine/buildsystem
+/modules/gridmap/**/SCsub                     @northstarengine/3d-nodes @northstarengine/buildsystem
+/modules/gridmap/doc_classes/                 @northstarengine/3d-nodes @northstarengine/documentation
+/modules/gridmap/editor/                      @northstarengine/3d-nodes @northstarengine/editor
+/modules/gridmap/tests/                       @northstarengine/3d-nodes @northstarengine/tests
+/modules/navigation_2d/                       @northstarengine/navigation
+/modules/navigation_2d/**/*.py                @northstarengine/navigation @northstarengine/buildsystem
+/modules/navigation_2d/**/SCsub               @northstarengine/navigation @northstarengine/buildsystem
+/modules/navigation_2d/editor/                @northstarengine/navigation @northstarengine/editor
+/modules/navigation_3d/                       @northstarengine/navigation
+/modules/navigation_3d/**/*.py                @northstarengine/navigation @northstarengine/buildsystem
+/modules/navigation_3d/**/SCsub               @northstarengine/navigation @northstarengine/buildsystem
+/modules/navigation_3d/editor/                @northstarengine/navigation @northstarengine/editor
+/modules/noise/                               @northstarengine/core
+/modules/noise/**/*.py                        @northstarengine/core @northstarengine/buildsystem
+/modules/noise/**/SCsub                       @northstarengine/core @northstarengine/buildsystem
+/modules/noise/doc_classes/                   @northstarengine/core @northstarengine/documentation
+/modules/noise/editor/                        @northstarengine/core @northstarengine/editor
+/modules/noise/tests/                         @northstarengine/core @northstarengine/tests
+/modules/objectdb_profiler/                   @northstarengine/debugger
+/modules/objectdb_profiler/**/*.py            @northstarengine/debugger @northstarengine/buildsystem
+/modules/objectdb_profiler/**/SCsub           @northstarengine/debugger @northstarengine/buildsystem
+/modules/objectdb_profiler/editor/            @northstarengine/debugger @northstarengine/editor
+/modules/tilemap/                             @northstarengine/2d-nodes
+/modules/tilemap/**/*.py                      @northstarengine/2d-nodes @northstarengine/buildsystem
+/modules/tilemap/**/SCsub                     @northstarengine/2d-nodes @northstarengine/buildsystem
+/modules/tilemap/doc_classes/                 @northstarengine/2d-nodes @northstarengine/documentation
+/modules/tilemap/editor/                      @northstarengine/2d-nodes @northstarengine/editor
+/modules/tilemap/editor/**/SCsub              @northstarengine/2d-nodes @northstarengine/editor @northstarengine/buildsystem
+/modules/zip/                                 @northstarengine/core
+/modules/zip/**/*.py                          @northstarengine/core @northstarengine/buildsystem
+/modules/zip/**/SCsub                         @northstarengine/core @northstarengine/buildsystem
+/modules/zip/doc_classes/                     @northstarengine/core @northstarengine/documentation
+/modules/zip/tests/                           @northstarengine/core @northstarengine/tests
+
+# Platform
+
+/platform/*.py                                @northstarengine/buildsystem
+/platform/register_platform_apis.*            @northstarengine/buildsystem
+/platform/SCsub                               @northstarengine/buildsystem
+/platform/android/                            @northstarengine/android
+/platform/android/**/*.py                     @northstarengine/android @northstarengine/buildsystem
+/platform/android/**/SCsub                    @northstarengine/android @northstarengine/buildsystem
+/platform/android/doc_classes/                @northstarengine/android @northstarengine/documentation
+/platform/android/editor/                     @northstarengine/android @northstarengine/editor
+/platform/android/java/gradlew*               @northstarengine/android @northstarengine/buildsystem
+/platform/ios/                                @northstarengine/ios
+/platform/ios/**/*.py                         @northstarengine/ios @northstarengine/buildsystem
+/platform/ios/**/SCsub                        @northstarengine/ios @northstarengine/buildsystem
+/platform/ios/doc_classes/                    @northstarengine/ios @northstarengine/documentation
+/platform/linuxbsd/                           @northstarengine/linux-bsd
+/platform/linuxbsd/**/*.py                    @northstarengine/linux-bsd @northstarengine/buildsystem
+/platform/linuxbsd/**/SCsub                   @northstarengine/linux-bsd @northstarengine/buildsystem
+/platform/linuxbsd/doc_classes/               @northstarengine/linux-bsd @northstarengine/documentation
+/platform/macos/                              @northstarengine/macos
+/platform/macos/**/*.py                       @northstarengine/macos @northstarengine/buildsystem
+/platform/macos/**/SCsub                      @northstarengine/macos @northstarengine/buildsystem
+/platform/macos/doc_classes/                  @northstarengine/macos @northstarengine/documentation
+/platform/macos/editor/                       @northstarengine/macos @northstarengine/editor
+/platform/visionos/                           @northstarengine/xr
+/platform/visionos/**/*.py                    @northstarengine/xr @northstarengine/buildsystem
+/platform/visionos/**/SCsub                   @northstarengine/xr @northstarengine/buildsystem
+/platform/visionos/doc_classes/               @northstarengine/xr @northstarengine/documentation
+/platform/web/                                @northstarengine/web
+/platform/web/**/*.py                         @northstarengine/web @northstarengine/buildsystem
+/platform/web/**/SCsub                        @northstarengine/web @northstarengine/buildsystem
+/platform/web/doc_classes/                    @northstarengine/web @northstarengine/documentation
+/platform/web/editor/                         @northstarengine/web @northstarengine/editor
+/platform/windows/                            @northstarengine/windows
+/platform/windows/**/*.py                     @northstarengine/windows @northstarengine/buildsystem
+/platform/windows/**/SCsub                    @northstarengine/windows @northstarengine/buildsystem
+/platform/windows/doc_classes/                @northstarengine/windows @northstarengine/documentation
+
+# Scene
+
+/scene/property_*                             @northstarengine/buildsystem
+/scene/register_scene_types.*                 @northstarengine/buildsystem
+/scene/scene_string_names.*                   @northstarengine/buildsystem
+/scene/SCsub                                  @northstarengine/buildsystem
+/scene/2d/                                    @northstarengine/2d-nodes
+/scene/2d/**/SCsub                            @northstarengine/2d-nodes @northstarengine/buildsystem
+/scene/2d/navigation/                         @northstarengine/2d-nodes @northstarengine/navigation
+/scene/2d/navigation/**/SCsub                 @northstarengine/2d-nodes @northstarengine/navigation @northstarengine/buildsystem
+/scene/2d/physics/                            @northstarengine/2d-nodes @northstarengine/physics
+/scene/2d/physics/**/SCsub                    @northstarengine/2d-nodes @northstarengine/physics @northstarengine/buildsystem
+/scene/3d/                                    @northstarengine/3d-nodes
+/scene/3d/**/SCsub                            @northstarengine/3d-nodes @northstarengine/buildsystem
+/scene/3d/navigation/                         @northstarengine/3d-nodes @northstarengine/navigation
+/scene/3d/navigation/**/SCsub                 @northstarengine/3d-nodes @northstarengine/navigation @northstarengine/buildsystem
+/scene/3d/physics/                            @northstarengine/3d-nodes @northstarengine/physics
+/scene/3d/physics/**/SCsub                    @northstarengine/3d-nodes @northstarengine/physics @northstarengine/buildsystem
+/scene/3d/xr/                                 @northstarengine/3d-nodes @northstarengine/xr
+/scene/3d/xr/**/SCsub                         @northstarengine/3d-nodes @northstarengine/xr @northstarengine/buildsystem
+/scene/animation/                             @northstarengine/animation
+/scene/animation/**/SCsub                     @northstarengine/animation @northstarengine/buildsystem
+/scene/audio/                                 @northstarengine/audio
+/scene/audio/**/SCsub                         @northstarengine/audio @northstarengine/buildsystem
+/scene/debugger/                              @northstarengine/debugger
+/scene/debugger/**/SCsub                      @northstarengine/debugger @northstarengine/buildsystem
+/scene/gui/                                   @northstarengine/gui-nodes
+/scene/gui/**/SCsub                           @northstarengine/gui-nodes @northstarengine/buildsystem
+/scene/main/                                  @northstarengine/core
+/scene/main/**/SCsub                          @northstarengine/core @northstarengine/buildsystem
+/scene/resources/*                            @northstarengine/gui-nodes
+/scene/resources/**/SCsub                     @northstarengine/gui-nodes @northstarengine/buildsystem
+/scene/resources/2d/                          @northstarengine/2d-nodes
+/scene/resources/2d/**/SCsub                  @northstarengine/2d-nodes @northstarengine/buildsystem
+/scene/resources/2d/skeleton/                 @northstarengine/2d-nodes @northstarengine/animation
+/scene/resources/2d/skeleton/**/SCsub         @northstarengine/2d-nodes @northstarengine/animation @northstarengine/buildsystem
+/scene/resources/3d/                          @northstarengine/3d-nodes
+/scene/resources/3d/**/SCsub                  @northstarengine/3d-nodes @northstarengine/buildsystem
+/scene/resources/audio/                       @northstarengine/audio
+/scene/resources/audio/**/SCsub               @northstarengine/audio @northstarengine/buildsystem
+/scene/resources/animated*                    @northstarengine/animation
+/scene/resources/animation*                   @northstarengine/animation
+/scene/resources/bone*                        @northstarengine/animation
+/scene/resources/font*                        @northstarengine/gui-nodes
+/scene/resources/physics*                     @northstarengine/physics
+/scene/resources/shader*                      @northstarengine/shaders
+/scene/resources/skeleton*                    @northstarengine/animation
+/scene/resources/text_*                       @northstarengine/gui-nodes
+/scene/theme/                                 @northstarengine/gui-nodes
+/scene/theme/**/*.py                          @northstarengine/gui-nodes @northstarengine/buildsystem
+/scene/theme/**/SCsub                         @northstarengine/gui-nodes @northstarengine/buildsystem
+
+# Servers
+
+/servers/nav_heap.*                           @northstarengine/navigation
+/servers/register_server_types.*              @northstarengine/buildsystem
+/servers/SCsub                                @northstarengine/buildsystem
+/servers/server_wrap_*                        @northstarengine/buildsystem
+/servers/audio/                               @northstarengine/audio
+/servers/audio/**/SCsub                       @northstarengine/audio @northstarengine/buildsystem
+/servers/camera/                              @northstarengine/xr
+/servers/camera/**/SCsub                      @northstarengine/xr @northstarengine/buildsystem
+/servers/debugger/                            @northstarengine/debugger
+/servers/debugger/**/SCsub                    @northstarengine/debugger @northstarengine/buildsystem
+/servers/display/                             @northstarengine/rendering
+/servers/display/**/SCsub                     @northstarengine/rendering @northstarengine/buildsystem
+/servers/movie_writer/                        @northstarengine/rendering
+/servers/movie_writer/**/SCsub                @northstarengine/rendering @northstarengine/buildsystem
+/servers/navigation_2d/                       @northstarengine/navigation
+/servers/navigation_2d/**/SCsub               @northstarengine/navigation @northstarengine/buildsystem
+/servers/navigation_3d/                       @northstarengine/navigation
+/servers/navigation_3d/**/SCsub               @northstarengine/navigation @northstarengine/buildsystem
+/servers/physics_2d/                          @northstarengine/physics
+/servers/physics_2d/**/SCsub                  @northstarengine/physics @northstarengine/buildsystem
+/servers/physics_3d/                          @northstarengine/physics
+/servers/physics_3d/**/SCsub                  @northstarengine/physics @northstarengine/buildsystem
+/servers/rendering/                           @northstarengine/rendering
+/servers/rendering/**/*.py                    @northstarengine/rendering @northstarengine/buildsystem
+/servers/rendering/**/SCsub                   @northstarengine/rendering @northstarengine/buildsystem
+/servers/text/                                @northstarengine/gui-nodes
+/servers/text/**/SCsub                        @northstarengine/gui-nodes @northstarengine/buildsystem
+/servers/xr/                                  @northstarengine/xr
+/servers/xr/**/SCsub                          @northstarengine/xr @northstarengine/buildsystem
+
+# Tests
+
+/tests/                                       @northstarengine/tests
+/tests/**/*.py                                @northstarengine/tests @northstarengine/buildsystem
+/tests/**/SConstruct                          @northstarengine/tests @northstarengine/buildsystem
+/tests/**/SCsub                               @northstarengine/tests @northstarengine/buildsystem
+
+# Thirdparty
+
+/thirdparty/                                  @northstarengine/buildsystem
+/thirdparty/jolt_physics/                     @northstarengine/buildsystem @northstarengine/jolt-physics

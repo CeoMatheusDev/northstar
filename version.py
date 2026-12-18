@@ -1,0 +1,9 @@
+short_name = "northstar"
+name = "Northstar Engine"
+major = 4
+minor = 8
+patch = 0
+status = "stable"
+module_config = ""
+website = "https://northstarengine.org"
+docs = "4.8"

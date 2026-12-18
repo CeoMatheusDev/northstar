@@ -1,0 +1,64 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <ProjectGuid>{27B00618-A6F2-4828-B922-05CAEB08C286}</ProjectGuid>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14</LangVersion>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+    <!-- The Northstar editor uses the Debug Northstar API assemblies -->
+    <NorthstarApiConfiguration>Debug</NorthstarApiConfiguration>
+    <NorthstarSourceRootPath>$(SolutionDir)/../../../../</NorthstarSourceRootPath>
+    <NorthstarOutputDataDir>$(NorthstarSourceRootPath)/bin/NorthstarSharp</NorthstarOutputDataDir>
+    <NorthstarApiAssembliesDir>$(NorthstarOutputDataDir)/Api/$(NorthstarApiConfiguration)</NorthstarApiAssembliesDir>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!-- Needed for our source generators to work despite this not being a Northstar game project -->
+  <PropertyGroup>
+    <IsNorthstarToolsProject>true</IsNorthstarToolsProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <CompilerVisibleProperty Include="IsNorthstarToolsProject" />
+  </ItemGroup>
+
+  <PropertyGroup Condition=" Exists('$(NorthstarApiAssembliesDir)/NorthstarSharp.dll') ">
+    <!-- The project is part of the Northstar source tree -->
+    <!-- Use the Northstar source tree output folder instead of '$(ProjectDir)/bin' -->
+    <OutputPath>$(NorthstarOutputDataDir)/Tools</OutputPath>
+    <!-- Must not append '$(TargetFramework)' to the output path in this case -->
+    <AppendTargetFrameworkToOutputPath>False</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="JetBrains.Annotations" Version="2019.1.3.0" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.11.0" />
+    <PackageReference Include="JetBrains.Rider.PathLocator" Version="1.0.12" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.0" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.VisualStudio.SolutionPersistence" Version="1.0.52" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <Reference Include="NorthstarSharp">
+      <HintPath>$(NorthstarApiAssembliesDir)/NorthstarSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="NorthstarSharpEditor">
+      <HintPath>$(NorthstarApiAssembliesDir)/NorthstarSharpEditor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Northstar.NET.Sdk\Northstar.SourceGenerators\Northstar.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\..\..\glue\NorthstarSharp\Northstar.SourceGenerators.Internal\Northstar.SourceGenerators.Internal.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NorthstarTools.BuildLogger\NorthstarTools.BuildLogger.csproj" />
+    <ProjectReference Include="..\NorthstarTools.IdeMessaging\NorthstarTools.IdeMessaging.csproj" />
+    <ProjectReference Include="..\NorthstarTools.ProjectEditor\NorthstarTools.ProjectEditor.csproj" />
+    <ProjectReference Include="..\NorthstarTools.Core\NorthstarTools.Core.csproj" />
+  </ItemGroup>
+
+</Project>

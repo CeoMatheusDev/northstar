@@ -1,0 +1,54 @@
+<Project>
+  <Import Sdk="Microsoft.NET.Sdk" Project="Sdk.targets" Condition="'$(NorthstarSdkImportsMicrosoftNetSdk)' == 'true'" />
+
+  <PropertyGroup>
+    <!--
+    Define constant to determine whether the real_t type in Northstar is double precision or not.
+    By default this is false, like the official Northstar builds. If someone is using a custom
+    Northstar build where real_t is double, they can override the NorthstarFloat64 property.
+    -->
+    <DefineConstants Condition=" '$(NorthstarFloat64)' == 'true' ">NORTHSTAR_REAL_T_IS_DOUBLE;$(DefineConstants)</DefineConstants>
+  </PropertyGroup>
+
+  <!--
+  We are defining ExportDebug and Debug in Sdk.targets to ensure that the user cannot
+  override the DefineConstants property in their csproj file and break the editor functionality.
+  -->
+  <PropertyGroup>
+    <!-- ExportDebug also defines DEBUG like Debug does. -->
+    <DefineConstants Condition=" '$(Configuration)' == 'ExportDebug' ">$(DefineConstants);DEBUG</DefineConstants>
+    <!-- Debug defines TOOLS to differentiate between Debug and ExportDebug configurations. -->
+    <DefineConstants Condition=" '$(Configuration)' == 'Debug' ">$(DefineConstants);TOOLS</DefineConstants>
+
+    <DefineConstants>$(_NorthstarDefineConstants);$(DefineConstants)</DefineConstants>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(EnableNorthstarDotNetPreview)' == 'true'">
+    <DisableImplicitNorthstarGeneratorReferences>true</DisableImplicitNorthstarGeneratorReferences>
+    <DisableImplicitNorthstarSharpReferences>true</DisableImplicitNorthstarSharpReferences>
+  </PropertyGroup>
+
+  <!-- NorthstarSharp references -->
+  <ItemGroup Condition=" '$(DisableImplicitNorthstarGeneratorReferences)' != 'true' ">
+    <PackageReference Include="Northstar.SourceGenerators" IsImplicitlyDefined="true" Version="$(PackageVersion_Northstar_SourceGenerators)" ReferenceOutputAssembly="false" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition=" '$(DisableImplicitNorthstarSharpReferences)' != 'true' ">
+    <PackageReference Include="NorthstarSharp" IsImplicitlyDefined="true" Version="$(PackageVersion_NorthstarSharp)" />
+    <PackageReference Include="NorthstarSharpEditor" IsImplicitlyDefined="true" Version="$(PackageVersion_NorthstarSharp)" Condition=" '$(Configuration)' == 'Debug' " />
+  </ItemGroup>
+  <Target Name="CheckNorthstarDotNetReferences" BeforeTargets="Build" Condition=" '$(EnableNorthstarDotNetPreview)' != 'true' ">
+    <Error Text="The project or one of its dependencies references Northstar .NET packages which are incompatible with the active Northstar C# bindings. The active C# bindings is NorthstarSharp." Condition="$([System.String]::Copy('%(Reference.Identity)').Contains('Northstar.Bindings.dll'))" />
+  </Target>
+
+  <!-- Northstar .NET references -->
+  <ItemGroup Condition=" '$(EnableNorthstarDotNetPreview)' == 'true' ">
+    <PackageReference Include="Northstar" IsImplicitlyDefined="true" Version="$(PackageVersion_NorthstarDotNet)" />
+  </ItemGroup>
+  <Target Name="CheckNorthstarSharpReferences" BeforeTargets="Build" Condition=" '$(EnableNorthstarDotNetPreview)' == 'true' ">
+    <Error Text="The project or one of its dependencies references NorthstarSharp packages which is incompatible with the active Northstar C# bindings. The active C# bindings is Northstar .NET." Condition="$([System.String]::Copy('%(Reference.Identity)').Contains('NorthstarSharp.dll'))" />
+  </Target>
+
+  <!-- iOS-specific build targets -->
+  <Import Project="$(MSBuildThisFileDirectory)\iOS.targets" Condition=" '$(NorthstarTargetPlatform)' == 'ios' " />
+
+</Project>

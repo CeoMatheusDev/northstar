@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<style name="NorthstarEditorTheme" parent="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen">
+	</style>
+
+	<style name="NorthstarGameTheme" parent="NorthstarEditorTheme">
+		<item name="android:windowIsTranslucent">true</item>
+	</style>
+
+	<style name="NorthstarEditorSplashScreenTheme" parent="Theme.SplashScreen.IconBackground">
+		<!-- Set the theme of the Activity that directly follows your splash
+		screen. This is required. -->
+		<item name="postSplashScreenTheme">@style/NorthstarEditorTheme</item>
+	</style>
+
+	<style name="NorthstarEmbeddedGameTheme" parent="@android:style/Theme.DeviceDefault.Panel">
+	</style>
+</resources>

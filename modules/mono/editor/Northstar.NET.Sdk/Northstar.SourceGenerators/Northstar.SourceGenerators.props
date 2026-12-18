@@ -1,0 +1,10 @@
+<Project>
+  <ItemGroup>
+    <!-- $(NorthstarProjectDir) is defined by Northstar.NET.Sdk -->
+    <CompilerVisibleProperty Include="NorthstarDisabledSourceGenerators" />
+    <CompilerVisibleProperty Include="NorthstarProjectDir" />
+    <CompilerVisibleProperty Include="NorthstarProjectDirBase64" />
+    <CompilerVisibleProperty Include="NorthstarSourceGenerators" />
+    <CompilerVisibleProperty Include="IsNorthstarToolsProject" />
+  </ItemGroup>
+</Project>
