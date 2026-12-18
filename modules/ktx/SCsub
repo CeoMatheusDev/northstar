@@ -6,55 +6,61 @@ Import("env_modules")
 
 env_ktx = env_modules.Clone()
 
-# libktx thirdparty source files
+# KTX-Software thirdparty source files
 
 thirdparty_obj = []
 
-thirdparty_dir = "#thirdparty/libktx/"
+thirdparty_dir = "#thirdparty/KTX-Software/"
 thirdparty_sources = [
-    "lib/basis_transcode.cpp",
-    "lib/checkheader.c",
-    "lib/filestream.c",
-    "lib/hashlist.c",
-    "lib/memstream.c",
-    "lib/miniz_wrapper.cpp",
-    "lib/swap.c",
-    "lib/texture.c",
-    "lib/texture1.c",
-    "lib/texture2.c",
-    "lib/vkformat_check.c",
-    "lib/vkformat_check_variant.c",
-    "lib/vkformat_typesize.c",
+    "lib/src/basis_transcode.cpp",
+    "lib/src/checkheader.c",
+    "lib/src/filestream.c",
+    "lib/src/hashlist.c",
+    "lib/src/memstream.c",
+    "lib/src/miniz_wrapper.cpp",
+    "lib/src/swap.c",
+    "lib/src/texture.c",
+    "lib/src/texture1.c",
+    "lib/src/texture2.c",
+    "lib/src/vkformat_check.c",
+    "lib/src/vkformat_check_variant.c",
+    "lib/src/vkformat_typesize.c",
     "external/dfdutils/createdfd.c",
     "external/dfdutils/colourspaces.c",
     "external/dfdutils/interpretdfd.c",
     "external/dfdutils/printdfd.c",
     "external/dfdutils/queries.c",
+    "external/dfdutils/dfd2vk.c",
     "external/dfdutils/vk2dfd.c",
 ]
 thirdparty_sources = [thirdparty_dir + file for file in thirdparty_sources]
 
-env_ktx.Prepend(CPPPATH=[thirdparty_dir + "include"])
+env_ktx.Prepend(CPPPATH=[thirdparty_dir + "lib/include"])
+# Bundled vk_format.h (with gl_format.h for the GL enum fallbacks).
+env_ktx.Prepend(CPPPATH=[thirdparty_dir + "lib/src"])
 env_ktx.Prepend(CPPPATH=[thirdparty_dir + "utils"])
-env_ktx.Prepend(CPPPATH=[thirdparty_dir + "lib"])
 env_ktx.Prepend(CPPPATH=[thirdparty_dir + "other_include"])
 env_ktx.Prepend(CPPPATH=[thirdparty_dir + "external"])
+env_ktx.Prepend(CPPPATH=[thirdparty_dir + "external/dfdutils"])
 
+env_ktx.Prepend(CPPPATH=["#thirdparty/zstd"])
 env_ktx.Prepend(CPPPATH=["#thirdparty/basis_universal"])
 if env.editor_build:
     # We already build miniz in the basis_universal module (editor only).
     env_ktx.Append(CPPDEFINES=["MINIZ_HEADER_FILE_ONLY"])
 
-if env["vulkan"]:
-    env_ktx.Prepend(CPPPATH=["#thirdparty/vulkan/include"])
-else:
-    # Falls back on bundled `vkformat_enum.h`.
-    env_ktx.Append(CPPDEFINES=["LIBKTX"])
-
 env_ktx.Append(CPPDEFINES=[("KHRONOS_STATIC", 1)])
 
 env_thirdparty = env_ktx.Clone()
 env_thirdparty.disable_warnings()
+# KTX-Software's transcoder glue targets a newer basis_universal than the
+# engine's vendored copy; map the few renamed transcoder symbols back to the
+# vendored names (basisu renames only, same semantics).
+env_thirdparty.Append(CPPDEFINES=[
+    ("cUASTC_LDR_4x4", "cUASTC4x4"),
+    ("cUASTC_HDR_6x6_INTERMEDIATE", "cASTC_HDR_6x6_INTERMEDIATE"),
+    ("basisu_lowlevel_uastc_hdr_6x6_intermediate_transcoder", "basisu_lowlevel_astc_hdr_6x6_intermediate_transcoder"),
+])
 env_thirdparty.add_source_files(thirdparty_obj, thirdparty_sources)
 env.modules_sources += thirdparty_obj
 

@@ -684,17 +684,22 @@ Patches:
 Integration:
 
 - Git submodule `thirdparty/KTX-Software`, pinned to the version above (post
-  v5.0.0-rc2). This is the upstream successor of the vendored `libktx` subset
-  (see the "libktx" section) that `modules/ktx` currently builds.
+  v5.0.0-rc2). Upstream successor of the vendored `libktx` subset (see the
+  "libktx" section); `modules/ktx` now builds this submodule.
 - The library is `lib/src` plus `external/dfdutils`, with `lib/include`,
-  `lib/src`, `other_include`, `utils`, `external/` and `external/dfdutils` on
-  the include path (for `KHR/khr_df.h`, `dfdutils/dfd.h` and `unused.h`).
-  `texture2.c` uses the engine's bundled `zstd` headers;
-  `basis_transcode.cpp` and `miniz_wrapper.cpp` use the bundled
-  `external/basis_universal` transcoder. KTX1/KTX2 support is always compiled;
-  the optional pieces are the Vulkan/OpenGL upload paths (`vk_funcs.c`,
-  `gl_funcs.c`, `glloader.c`), `etcunpack.cxx` and the encoder
+  `lib/src` (bundled `vk_format.h`/`gl_format.h`), `other_include`, `utils`,
+  `external/` and `external/dfdutils` on the include path (for `KHR/khr_df.h`,
+  `dfdutils/dfd.h` and `unused.h`). `texture2.c` uses the engine's bundled
+  `zstd` headers; `basis_transcode.cpp` and `miniz_wrapper.cpp` build against
+  the engine's bundled `thirdparty/basis_universal` (older than the copy in
+  `external/basis_universal`; `modules/ktx/SCsub` maps the few renamed
+  transcoder symbols back to the vendored names). KTX1/KTX2 support is always
+  compiled; the optional pieces are the Vulkan/OpenGL upload paths
+  (`vk_funcs.c`, `gl_funcs.c`, `glloader.c`), `etcunpack.cxx` and the encoder
   sources (`basis_encode.cpp`, `astc_codec.cpp`).
+- `modules/ktx` builds the read-side source set from `lib/src` plus
+  `external/dfdutils`; its loader is API-compatible with the vendored 4.4.2
+  subset (no module code changes were needed).
 
 
 ## libbacktrace
@@ -760,7 +765,9 @@ Files extracted from upstream source:
 
 Integration notes:
 
-- The 4.4.2 source subset is vendored at `thirdparty/libktx`, the path used by `modules/ktx/SCsub`.
+- The 4.4.2 source subset is vendored at `thirdparty/libktx`. Superseded by the
+  `KTX-Software` submodule: `modules/ktx` now builds `thirdparty/KTX-Software`
+  instead of this subset, which is kept for reference.
 - Basis Universal include paths and the UASTC LDR transcoder type are adapted to the engine's bundled Basis version.
 - 3D ASTC format cases are disabled because the engine's Vulkan headers do not define those formats.
 
