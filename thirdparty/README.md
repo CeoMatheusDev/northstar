@@ -1201,6 +1201,29 @@ Patches:
 - `0003-findnode-id-lookup-table.patch` ([GH-121835](https://github.com/northstarengine/northstar/pull/121835))
 
 
+## SPIRV-Tools
+
+- Upstream: https://github.com/KhronosGroup/SPIRV-Tools
+- Version: git (233e5476792e94b8db96db8e6680e3d543537e91, 2026)
+- License: Apache 2.0
+
+Integration:
+
+- Git submodule `thirdparty/SPIRV-Tools`, pinned to the version above.
+- The build needs generated tables first: `utils/ggt.py` generates
+  `core_tables_body.inc` and `core_tables_header.inc` from the SPIRV-Headers
+  grammar JSONs, `utils/generate_registry_tables.py` generates `generators.inc`
+  from `spir-v.xml`, `utils/generate_language_headers.py` generates `DebugInfo.h`
+  and `OpenCLDebugInfo100.h`, and `utils/update_build_version.py` generates
+  `build-version.inc`. The engine's vendored `spirv-headers` only carries the
+  `unified1` C headers, so the grammar JSONs must come from a matching
+  KhronosGroup/SPIRV-Headers checkout.
+- The library sources are `source/**.cpp` minus `fuzz/`, `wasm/`, tests and the
+  optional `mimalloc.cpp` hook; `include/` and the repository root go on the
+  include path. `modules/glslang` can consume the optimizer by enabling
+  `ENABLE_OPT` and adding `thirdparty/SPIRV-Tools/include` to its include path.
+
+
 ## swappy-frame-pacing
 
 - Upstream: https://android.googlesource.com/platform/frameworks/opt/gamesdk/ via https://github.com/northstarengine/northstar-swappy
