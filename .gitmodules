@@ -43,3 +43,6 @@
 [submodule "PhysX"]
 	path = thirdparty/PhysX
 	url = https://github.com/NVIDIA-Omniverse/PhysX.git
+[submodule "FidelityFX-SDK"]
+	path = thirdparty/FidelityFX-SDK
+	url = https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK.git

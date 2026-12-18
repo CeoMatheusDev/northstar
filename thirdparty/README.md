@@ -366,6 +366,38 @@ Integration:
   folder is upstream's integration sample and is not part of the engine build.
 
 
+## FidelityFX-SDK
+
+- Upstream: https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK
+- Version: 2.4.0 (7539ae8b6568ad29ed78a753404351daf3b5cca7, 2026)
+- License: MIT
+
+Integration:
+
+- Git submodule `thirdparty/FidelityFX-SDK`, pinned to the version above.
+  Chosen replacement for `amd-fsr`/`amd-fsr2` (see the migration table in the
+  "Ave" section); the FSR module rewiring is a separate step (the engine's
+  current FSR2 2.2.1 integration predates this SDK layout).
+- The upscaling library is `Kits/FidelityFX`: the generic API layer
+  (`api/include`, `api/internal`), the FSR2/FSR3.1 upscaler
+  (`upscalers/fsr3/include`, `upscalers/fsr3/internal`, shader sources in
+  `upscalers/fsr3/internal/shaders`) and the GPU backends (`backend/dx12`,
+  `backend/vk`). Compile as C++20 with `api/include`, `api/internal`,
+  `upscalers/include`, `upscalers/fsr3/include` and `upscalers/fsr3/internal`
+  on the include path.
+- Portability notes found while validating: `ffx_api.h` hardcodes
+  `__declspec(dllexport)` (neutralize on GCC); `ffx_provider.h` and
+  `ffx_api.cpp` reference a `ffxProviderExternal` type that is missing from
+  the public drop; MSVC CRT calls (`strncpy_s`, `wcscpy_s`, `swprintf_s`,
+  `_countof`) and `ui64` literals appear in the sources; the private context
+  exceeds the placeholder `FFX_SDK_DEFAULT_CONTEXT_SIZE` (512 KiB) with GCC
+  layouts (~614 KiB); the two `*_shaderblobs.cpp` units need the generated
+  `*_permutations.h` headers from the upstream shader-build step (the shader
+  sources are provided in `internal/shaders`).
+- Validated with 9 clean source compiles: the API layer and the FSR2/FSR3.1
+  upscaler/provider units (shader-blob units excluded as above).
+
+
 ## fonts
 
 - `DroidSansFallback.woff2`:
