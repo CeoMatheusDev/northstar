@@ -13,7 +13,7 @@ navigation_2d_enabled = "navigation_2d" in env.module_list
 
 # Recast Thirdparty source files
 if env["builtin_recastnavigation"]:
-    thirdparty_dir = "#thirdparty/recastnavigation/Recast/"
+    thirdparty_dir = "#thirdparty/RecastNavigation/Recast/"
     thirdparty_sources = [
         "Source/Recast.cpp",
         "Source/RecastAlloc.cpp",
