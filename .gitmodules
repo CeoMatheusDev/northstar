@@ -4,3 +4,6 @@
 [submodule "jolt_physics"]
 	path = thirdparty/jolt_physics
 	url = https://github.com/jrouwe/JoltPhysics.git
+[submodule "LuaJIT"]
+	path = thirdparty/LuaJIT
+	url = https://github.com/LuaJIT/LuaJIT.git

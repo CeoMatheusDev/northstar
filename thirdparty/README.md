@@ -722,6 +722,23 @@ Patches:
 See `linuxbsd_headers/README.md`.
 
 
+## luajit
+
+- Upstream: https://github.com/LuaJIT/LuaJIT
+- Version: git (b82d612fe6d4d9901e63cb9fb9d7ddd201b03180)
+- License: MIT (also includes Lua 5.1/5.2 and dlmalloc license notices in `COPYRIGHT`)
+
+Integration:
+
+- The Lua module builds LuaJIT as a static library under `bin/obj/modules/lua`.
+- Initial scripting support targets x86, x86-64, ARM32 and ARM64 on Linux/BSD;
+  x86-64 and ARM64 on macOS; and x86, x86-64 and ARM64 on Windows. Lua scripts
+  can be attached to engine Objects and call reflected Object methods through
+  `self`.
+- The editor provides Lua syntax highlighting, built-in Node templates and syntax diagnostics. Debugging, completions/LSP and script export are not implemented yet.
+- Scripts do not receive LuaJIT's FFI, filesystem, process, package or debug libraries.
+
+
 ## manifold
 
 - Upstream: https://github.com/elalish/manifold

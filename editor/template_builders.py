@@ -50,6 +50,8 @@ def make_templates(target, source, env):
         ext = os.path.splitext(str(source[0]))[1]
         if ext == ".cs":
             delimiter = "//"
+        elif ext == ".lua":
+            delimiter = "--"
 
     parsed_templates = []
 

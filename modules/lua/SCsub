@@ -1,0 +1,35 @@
+#!/usr/bin/env python
+from misc.utility.scons_hints import *
+
+Import("env", "env_modules")
+
+import luajit_builders
+
+env_lua = env_modules.Clone()
+env_lua.Append(CPPPATH=["#thirdparty/LuaJIT/src"])
+env_lua.add_source_files(env.modules_sources, "*.cpp")
+
+if env.editor_build:
+    env_lua.add_source_files(env.modules_sources, "editor/*.cpp")
+    SConscript("editor/script_templates/SCsub")
+
+luajit_sources = (
+    Glob("#thirdparty/LuaJIT/src/*.c")
+    + Glob("#thirdparty/LuaJIT/src/*.h")
+    + Glob("#thirdparty/LuaJIT/src/host/*.c")
+    + Glob("#thirdparty/LuaJIT/src/host/*.h")
+    + Glob("#thirdparty/LuaJIT/dynasm/*")
+    + [
+        "#thirdparty/LuaJIT/src/Makefile",
+        "#thirdparty/LuaJIT/src/Makefile.dep",
+        "#thirdparty/LuaJIT/.relver",
+    ]
+)
+
+luajit_library_name = "lua51.lib" if env["platform"] == "windows" else "libluajit.a"
+luajit_library = env.Command(
+    "#bin/obj/modules/lua/" + luajit_library_name,
+    luajit_sources,
+    env.Run(luajit_builders.build_luajit),
+)
+env.Append(LIBS=[luajit_library])
