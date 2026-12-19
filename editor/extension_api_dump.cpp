@@ -28,7 +28,7 @@
 /* SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.                 */
 /**************************************************************************/
 
-#include "extension_api_dump.h"
+#include "editor/extension_api_dump.h"
 
 #include "core/config/engine.h"
 #include "core/core_constants.h"

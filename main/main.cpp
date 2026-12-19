@@ -35,7 +35,7 @@
 #include "core/core_globals.h"
 #include "core/crypto/crypto.h"
 #include "core/debugger/engine_debugger.h"
-#include "core/extension/extension_api_dump.h"
+#include "editor/extension_api_dump.h"
 #include "core/extension/gdextension_interface_dump.gen.h"
 #include "core/extension/gdextension_interface_header_generator.h"
 #include "core/extension/gdextension_manager.h"
