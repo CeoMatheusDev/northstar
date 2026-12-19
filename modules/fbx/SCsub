@@ -6,30 +6,213 @@ Import("env_modules")
 
 env_fbx = env_modules.Clone()
 
-# Thirdparty source files
+# Assimp's public API uses C++ exceptions, including in its headers.
+if env_fbx.msvc:
+    if ("_HAS_EXCEPTIONS", 0) in env_fbx["CPPDEFINES"]:
+        env_fbx["CPPDEFINES"].remove(("_HAS_EXCEPTIONS", 0))
+    env_fbx.Append(CXXFLAGS=["/EHsc"])
+else:
+    if "-fno-exceptions" in env_fbx["CXXFLAGS"]:
+        env_fbx["CXXFLAGS"].remove("-fno-exceptions")
+    env_fbx.Append(CXXFLAGS=["-fexceptions"])
+
+# Assimp thirdparty source files: the FBX importer plus the glTF2 import and
+# export code. FBXDocument converts the imported scene to GLB with the glTF2
+# exporter, so no other importers or exporters are built (see the defines
+# below, generated from the Assimp registry ifdefs).
 
 thirdparty_obj = []
 
-thirdparty_dir = "#thirdparty/ufbx/"
-thirdparty_sources = [thirdparty_dir + "ufbx.c"]
+thirdparty_dir = "#thirdparty/Assimp/"
+thirdparty_sources = [
+# code/Common
+    "code/Common/AssertHandler.cpp",
+    "code/Common/Assimp.cpp",
+    "code/Common/Base64.cpp",
+    "code/Common/BaseImporter.cpp",
+    "code/Common/BaseProcess.cpp",
+    "code/Common/Bitmap.cpp",
+    "code/Common/Compression.cpp",
+    "code/Common/CreateAnimMesh.cpp",
+    "code/Common/DefaultIOStream.cpp",
+    "code/Common/DefaultIOSystem.cpp",
+    "code/Common/DefaultLogger.cpp",
+    "code/Common/Exceptional.cpp",
+    "code/Common/Exporter.cpp",
+    "code/Common/IOSystem.cpp",
+    "code/Common/Importer.cpp",
+    "code/Common/ImporterRegistry.cpp",
+    "code/Common/PostStepRegistry.cpp",
+    "code/Common/RemoveComments.cpp",
+    "code/Common/SGSpatialSort.cpp",
+    "code/Common/SceneCombiner.cpp",
+    "code/Common/ScenePreprocessor.cpp",
+    "code/Common/SkeletonMeshBuilder.cpp",
+    "code/Common/SpatialSort.cpp",
+    "code/Common/StandardShapes.cpp",
+    "code/Common/Subdivision.cpp",
+    "code/Common/TargetAnimation.cpp",
+    "code/Common/Version.cpp",
+    "code/Common/VertexTriangleAdjacency.cpp",
+    "code/Common/ZipArchiveIOSystem.cpp",
+    "code/Common/material.cpp",
+    "code/Common/scene.cpp",
+    "code/Common/simd.cpp",
+# code/Material
+    "code/Material/MaterialSystem.cpp",
+# code/PostProcessing
+    "code/PostProcessing/ArmaturePopulate.cpp",
+    "code/PostProcessing/CalcTangentsProcess.cpp",
+    "code/PostProcessing/ComputeUVMappingProcess.cpp",
+    "code/PostProcessing/ConvertToLHProcess.cpp",
+    "code/PostProcessing/DeboneProcess.cpp",
+    "code/PostProcessing/DropFaceNormalsProcess.cpp",
+    "code/PostProcessing/EmbedTexturesProcess.cpp",
+    "code/PostProcessing/FindDegenerates.cpp",
+    "code/PostProcessing/FindInstancesProcess.cpp",
+    "code/PostProcessing/FindInvalidDataProcess.cpp",
+    "code/PostProcessing/FixNormalsStep.cpp",
+    "code/PostProcessing/GenBoundingBoxesProcess.cpp",
+    "code/PostProcessing/GenFaceNormalsProcess.cpp",
+    "code/PostProcessing/GenVertexNormalsProcess.cpp",
+    "code/PostProcessing/ImproveCacheLocality.cpp",
+    "code/PostProcessing/JoinVerticesProcess.cpp",
+    "code/PostProcessing/LimitBoneWeightsProcess.cpp",
+    "code/PostProcessing/MakeVerboseFormat.cpp",
+    "code/PostProcessing/OptimizeGraph.cpp",
+    "code/PostProcessing/OptimizeMeshes.cpp",
+    "code/PostProcessing/PretransformVertices.cpp",
+    "code/PostProcessing/ProcessHelper.cpp",
+    "code/PostProcessing/RemoveRedundantMaterials.cpp",
+    "code/PostProcessing/RemoveVCProcess.cpp",
+    "code/PostProcessing/ScaleProcess.cpp",
+    "code/PostProcessing/SortByPTypeProcess.cpp",
+    "code/PostProcessing/SplitByBoneCountProcess.cpp",
+    "code/PostProcessing/SplitLargeMeshes.cpp",
+    "code/PostProcessing/TextureTransform.cpp",
+    "code/PostProcessing/TriangulateProcess.cpp",
+    "code/PostProcessing/ValidateDataStructure.cpp",
+# code/AssetLib/FBX (the FBX importer)
+    "code/AssetLib/FBX/FBXAnimation.cpp",
+    "code/AssetLib/FBX/FBXBinaryTokenizer.cpp",
+    "code/AssetLib/FBX/FBXConverter.cpp",
+    "code/AssetLib/FBX/FBXDeformer.cpp",
+    "code/AssetLib/FBX/FBXDocument.cpp",
+    "code/AssetLib/FBX/FBXDocumentUtil.cpp",
+    "code/AssetLib/FBX/FBXExportNode.cpp",
+    "code/AssetLib/FBX/FBXExportProperty.cpp",
+    "code/AssetLib/FBX/FBXExporter.cpp",
+    "code/AssetLib/FBX/FBXImporter.cpp",
+    "code/AssetLib/FBX/FBXMaterial.cpp",
+    "code/AssetLib/FBX/FBXMeshGeometry.cpp",
+    "code/AssetLib/FBX/FBXModel.cpp",
+    "code/AssetLib/FBX/FBXNodeAttribute.cpp",
+    "code/AssetLib/FBX/FBXParser.cpp",
+    "code/AssetLib/FBX/FBXProperties.cpp",
+    "code/AssetLib/FBX/FBXTokenizer.cpp",
+    "code/AssetLib/FBX/FBXUtil.cpp",
+# code/AssetLib/glTF2 (glTF2 importer and the GLB exporter used by the conversion)
+    "code/AssetLib/glTF2/glTF2Exporter.cpp",
+    "code/AssetLib/glTF2/glTF2Importer.cpp",
+# code/Geometry (used by the post-processing steps)
+    "code/Geometry/GeometryUtils.cpp",
+# code/CApi (CIOSystemWrapper used by the C API glue in Common)
+    "code/CApi/CInterfaceIOWrapper.cpp",
+# contrib/unzip (ZipArchiveIOSystem in Common)
+    "contrib/unzip/ioapi.c",
+    "contrib/unzip/unzip.c",
+]
+thirdparty_sources = [thirdparty_dir + file for file in thirdparty_sources]
 
+env_fbx.Prepend(CPPPATH=[thirdparty_dir + "include"])
 env_fbx.Prepend(CPPPATH=[thirdparty_dir])
+env_fbx.Prepend(CPPPATH=[thirdparty_dir + "code"])
+env_fbx.Prepend(CPPPATH=[thirdparty_dir + "contrib"])
+env_fbx.Prepend(CPPPATH=[thirdparty_dir + "contrib/pugixml/src"])
+env_fbx.Prepend(CPPPATH=[thirdparty_dir + "contrib/utf8cpp/source"])
+env_fbx.Prepend(CPPPATH=[thirdparty_dir + "contrib/rapidjson/include"])
+env_fbx.Prepend(CPPPATH=[thirdparty_dir + "contrib/clipper"])
+env_fbx.Prepend(CPPPATH=[thirdparty_dir + "contrib/earcut-hpp/include"])
+env_fbx.Prepend(CPPPATH=[thirdparty_dir + "contrib/poly2tri"])
+env_fbx.Prepend(CPPPATH=[thirdparty_dir + "contrib/openddlparser/include"])
+env_fbx.Prepend(CPPPATH=[thirdparty_dir + "contrib/unzip"])
+env_fbx.Prepend(CPPPATH=[thirdparty_dir + "contrib/zip"])
+env_fbx.Prepend(CPPPATH=[thirdparty_dir + "contrib/stb"])
+env_fbx.Prepend(CPPPATH=["#thirdparty/zlib"])
+# Static shims for the CMake-generated <assimp/revision.h> and <assimp/config.h>.
+env_fbx.Prepend(CPPPATH=["#modules/fbx/assimp_shims"])
+
+env_fbx.Append(CPPDEFINES=["RAPIDJSON_HAS_STDSTRING=1"])
 
 env_thirdparty = env_fbx.Clone()
 env_thirdparty.disable_warnings()
-
-env_thirdparty.Append(
-    CPPDEFINES=[
-        "UFBX_NO_SUBDIVISION",
-        "UFBX_NO_TESSELLATION",
-        "UFBX_NO_GEOMETRY_CACHE",
-        "UFBX_NO_SCENE_EVALUATION",
-        "UFBX_NO_INDEX_GENERATION",
-        "UFBX_NO_SKINNING_EVALUATION",
-        "UFBX_NO_FORMAT_OBJ",
-    ]
-)
-
+env_thirdparty.Append(CPPDEFINES=[
+        "ASSIMP_BUILD_NO_3DS_EXPORTER",
+        "ASSIMP_BUILD_NO_3DS_IMPORTER",
+        "ASSIMP_BUILD_NO_3D_IMPORTER",
+        "ASSIMP_BUILD_NO_3MF_EXPORTER",
+        "ASSIMP_BUILD_NO_3MF_IMPORTER",
+        "ASSIMP_BUILD_NO_AC_IMPORTER",
+        "ASSIMP_BUILD_NO_AMF_IMPORTER",
+        "ASSIMP_BUILD_NO_ASE_IMPORTER",
+        "ASSIMP_BUILD_NO_ASSBIN_EXPORTER",
+        "ASSIMP_BUILD_NO_ASSBIN_IMPORTER",
+        "ASSIMP_BUILD_NO_ASSJSON_EXPORTER",
+        "ASSIMP_BUILD_NO_ASSXML_EXPORTER",
+        "ASSIMP_BUILD_NO_B3D_IMPORTER",
+        "ASSIMP_BUILD_NO_BLEND_IMPORTER",
+        "ASSIMP_BUILD_NO_BVH_IMPORTER",
+        "ASSIMP_BUILD_NO_C4D_IMPORTER",
+        "ASSIMP_BUILD_NO_COB_IMPORTER",
+        "ASSIMP_BUILD_NO_COLLADA_EXPORTER",
+        "ASSIMP_BUILD_NO_COLLADA_IMPORTER",
+        "ASSIMP_BUILD_NO_CSM_IMPORTER",
+        "ASSIMP_BUILD_NO_DXF_IMPORTER",
+        "ASSIMP_BUILD_NO_FBX_EXPORTER",
+        "ASSIMP_BUILD_NO_GLTF1_EXPORTER",
+        "ASSIMP_BUILD_NO_GLTF_IMPORTER",
+        "ASSIMP_BUILD_NO_HMP_IMPORTER",
+        "ASSIMP_BUILD_NO_IFC_IMPORTER",
+        "ASSIMP_BUILD_NO_IQM_IMPORTER",
+        "ASSIMP_BUILD_NO_IRRMESH_IMPORTER",
+        "ASSIMP_BUILD_NO_IRR_IMPORTER",
+        "ASSIMP_BUILD_NO_LWO_IMPORTER",
+        "ASSIMP_BUILD_NO_LWS_IMPORTER",
+        "ASSIMP_BUILD_NO_M3D_EXPORTER",
+        "ASSIMP_BUILD_NO_M3D_IMPORTER",
+        "ASSIMP_BUILD_NO_MD2_IMPORTER",
+        "ASSIMP_BUILD_NO_MD3_IMPORTER",
+        "ASSIMP_BUILD_NO_MD5_IMPORTER",
+        "ASSIMP_BUILD_NO_MDC_IMPORTER",
+        "ASSIMP_BUILD_NO_MDL_IMPORTER",
+        "ASSIMP_BUILD_NO_MMD_IMPORTER",
+        "ASSIMP_BUILD_NO_MS3D_IMPORTER",
+        "ASSIMP_BUILD_NO_NDO_IMPORTER",
+        "ASSIMP_BUILD_NO_NFF_IMPORTER",
+        "ASSIMP_BUILD_NO_OBJ_EXPORTER",
+        "ASSIMP_BUILD_NO_OBJ_IMPORTER",
+        "ASSIMP_BUILD_NO_OFF_IMPORTER",
+        "ASSIMP_BUILD_NO_OGRE_IMPORTER",
+        "ASSIMP_BUILD_NO_OPENGEX_IMPORTER",
+        "ASSIMP_BUILD_NO_PBRT_EXPORTER",
+        "ASSIMP_BUILD_NO_PLY_EXPORTER",
+        "ASSIMP_BUILD_NO_PLY_IMPORTER",
+        "ASSIMP_BUILD_NO_Q3BSP_IMPORTER",
+        "ASSIMP_BUILD_NO_Q3D_IMPORTER",
+        "ASSIMP_BUILD_NO_RAW_IMPORTER",
+        "ASSIMP_BUILD_NO_SIB_IMPORTER",
+        "ASSIMP_BUILD_NO_SMD_IMPORTER",
+        "ASSIMP_BUILD_NO_STEP_EXPORTER",
+        "ASSIMP_BUILD_NO_STL_EXPORTER",
+        "ASSIMP_BUILD_NO_STL_IMPORTER",
+        "ASSIMP_BUILD_NO_TERRAGEN_IMPORTER",
+        "ASSIMP_BUILD_NO_USD_IMPORTER",
+        "ASSIMP_BUILD_NO_X3D_EXPORTER",
+        "ASSIMP_BUILD_NO_X3D_IMPORTER",
+        "ASSIMP_BUILD_NO_XGL_IMPORTER",
+        "ASSIMP_BUILD_NO_X_EXPORTER",
+        "ASSIMP_BUILD_NO_X_IMPORTER",
+])
 env_thirdparty.add_source_files(thirdparty_obj, thirdparty_sources)
 env.modules_sources += thirdparty_obj
 
@@ -38,12 +221,7 @@ env.modules_sources += thirdparty_obj
 module_obj = []
 
 env_fbx.add_source_files(module_obj, "*.cpp")
-env_fbx.add_source_files(module_obj, "structures/*.cpp")
-
-SConscript("extensions/SCsub")
-
-if env.editor_build:
-    env_fbx.add_source_files(module_obj, "editor/*.cpp")
+env_fbx.add_source_files(module_obj, "editor/*.cpp")
 
 env.modules_sources += module_obj
 

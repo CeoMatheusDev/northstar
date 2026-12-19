@@ -4,6 +4,54 @@
 [submodule "jolt_physics"]
 	path = thirdparty/jolt_physics
 	url = https://github.com/jrouwe/JoltPhysics.git
+[submodule "cgltf"]
+	path = thirdparty/cgltf
+	url = https://github.com/jkuhlmann/cgltf.git
+[submodule "VulkanMemoryAllocator"]
+	path = thirdparty/VulkanMemoryAllocator
+	url = https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git
+[submodule "BehaviorTree.CPP"]
+	path = thirdparty/BehaviorTree.CPP
+	url = https://github.com/BehaviorTree/BehaviorTree.CPP.git
+[submodule "RecastNavigation"]
+	path = thirdparty/RecastNavigation
+	url = https://github.com/recastnavigation/recastnavigation.git
+[submodule "SPIRV-Cross"]
+	path = thirdparty/SPIRV-Cross
+	url = https://github.com/KhronosGroup/SPIRV-Cross.git
+[submodule "SPIRV-Tools"]
+	path = thirdparty/SPIRV-Tools
+	url = https://github.com/KhronosGroup/SPIRV-Tools.git
 [submodule "LuaJIT"]
 	path = thirdparty/LuaJIT
 	url = https://github.com/LuaJIT/LuaJIT.git
+[submodule "ozz-animation"]
+	path = thirdparty/ozz-animation
+	url = https://github.com/guillaumeblanc/ozz-animation.git
+[submodule "TressFX"]
+	path = thirdparty/TressFX
+	url = https://github.com/GPUOpen-Effects/TressFX.git
+[submodule "KTX-Software"]
+	path = thirdparty/KTX-Software
+	url = https://github.com/KhronosGroup/KTX-Software.git
+[submodule "FidelityFX-CACAO"]
+	path = thirdparty/FidelityFX-CACAO
+	url = https://github.com/GPUOpen-Effects/FidelityFX-CACAO.git
+[submodule "Assimp"]
+	path = thirdparty/Assimp
+	url = https://github.com/assimp/assimp.git
+[submodule "PhysX"]
+	path = thirdparty/PhysX
+	url = https://github.com/NVIDIA-Omniverse/PhysX.git
+[submodule "FidelityFX-SDK"]
+	path = thirdparty/FidelityFX-SDK
+	url = https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK.git
+[submodule "OpenImageDenoise"]
+	path = thirdparty/OpenImageDenoise
+	url = https://github.com/RenderKit/oidn.git
+[submodule "Filament"]
+	path = thirdparty/Filament
+	url = https://github.com/google/filament.git
+[submodule "slang"]
+	path = thirdparty/slang
+	url = https://github.com/shader-slang/slang.git

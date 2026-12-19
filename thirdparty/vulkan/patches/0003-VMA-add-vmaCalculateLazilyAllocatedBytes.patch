@@ -1,8 +1,8 @@
 diff --git a/thirdparty/vulkan/vk_mem_alloc.h b/thirdparty/vulkan/vk_mem_alloc.h
-index 42ba704beb..ef158a8e57 100644
+index ae076aa..c68b336 100644
 --- a/thirdparty/vulkan/vk_mem_alloc.h
 +++ b/thirdparty/vulkan/vk_mem_alloc.h
-@@ -1794,6 +1794,19 @@ VMA_CALL_PRE void VMA_CALL_POST vmaCalculateStatistics(
+@@ -1868,6 +1868,19 @@ VMA_CALL_PRE void VMA_CALL_POST vmaCalculateStatistics(
      VmaAllocator VMA_NOT_NULL allocator,
      VmaTotalStatistics* VMA_NOT_NULL pStats);
  
@@ -22,7 +22,7 @@ index 42ba704beb..ef158a8e57 100644
  /** \brief Retrieves information about current memory usage and budget for all memory heaps.
  
  \param allocator
-@@ -15297,6 +15310,26 @@ VMA_CALL_PRE void VMA_CALL_POST vmaCalculateStatistics(
+@@ -15919,6 +15932,26 @@ VMA_CALL_PRE void VMA_CALL_POST vmaCalculateStatistics(
      allocator->CalculateStatistics(pStats);
  }
  
@@ -31,19 +31,19 @@ index 42ba704beb..ef158a8e57 100644
 +{
 +    VMA_ASSERT(allocator);
 +    VMA_DEBUG_GLOBAL_MUTEX_LOCK
-+	VmaTotalStatistics stats;
++    VmaTotalStatistics stats;
 +    allocator->CalculateStatistics(&stats);
-+	uint64_t total_lazilily_allocated_bytes = 0;
-+	for (uint32_t heapIndex = 0; heapIndex < allocator->GetMemoryHeapCount(); ++heapIndex) {
-+		for (uint32_t typeIndex = 0; typeIndex < allocator->GetMemoryTypeCount(); ++typeIndex) {
-+			if (allocator->MemoryTypeIndexToHeapIndex(typeIndex) == heapIndex) {
-+				VkMemoryPropertyFlags flags = allocator->m_MemProps.memoryTypes[typeIndex].propertyFlags;
-+				if (flags & VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT)
-+					total_lazilily_allocated_bytes += stats.memoryType[typeIndex].statistics.allocationBytes;
-+			}
-+		}
-+	}
-+	return total_lazilily_allocated_bytes;
++    uint64_t total_lazilily_allocated_bytes = 0;
++    for (uint32_t heapIndex = 0; heapIndex < allocator->GetMemoryHeapCount(); ++heapIndex) {
++        for (uint32_t typeIndex = 0; typeIndex < allocator->GetMemoryTypeCount(); ++typeIndex) {
++            if (allocator->MemoryTypeIndexToHeapIndex(typeIndex) == heapIndex) {
++                VkMemoryPropertyFlags flags = allocator->m_MemProps.memoryTypes[typeIndex].propertyFlags;
++                if (flags & VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT)
++                    total_lazilily_allocated_bytes += stats.memoryType[typeIndex].statistics.allocationBytes;
++            }
++        }
++    }
++    return total_lazilily_allocated_bytes;
 +}
 +
  VMA_CALL_PRE void VMA_CALL_POST vmaGetHeapBudgets(

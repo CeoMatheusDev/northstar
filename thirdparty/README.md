@@ -74,6 +74,37 @@ Files extracted from upstream source:
 - `LICENSE`
 
 
+## Assimp
+
+- Upstream: https://github.com/assimp/assimp
+- Version: git (e3dbffc62ab870f92e592501fae63c416edd05ba, 2026)
+- License: BSD 3-Clause
+
+Integration:
+
+- Git submodule `thirdparty/Assimp`, pinned to the version above (post v6.0.6).
+  Replaces `ufbx` in model import (see the migration table in the "Ave"
+  section); `modules/fbx` now builds this submodule and converts FBX files to
+  GLB in memory, feeding the GLTF document pipeline (the FBX2glTF tool
+  importer remains available in the editor).
+- Sources: `code/Common`, `code/Material`, `code/PostProcessing`, the FBX
+  importer in `code/AssetLib/FBX`, the glTF2 importer/exporter in
+  `code/AssetLib/glTF2`, `code/Geometry/GeometryUtils.cpp`,
+  `code/CApi/CInterfaceIOWrapper.cpp` and `contrib/unzip`. Compile with
+  `include/`, `code/`, `contrib/` and the bundled contrib libraries (`pugixml`,
+  `utf8cpp`, `rapidjson`, `clipper`, `earcut-hpp`, `poly2tri`, `openddlparser`,
+  `unzip`, `zip`, `stb`) on the include path, `RAPIDJSON_HAS_STDSTRING=1`, and
+  generated `assimp/config.h`/`assimp/revision.h` shims (provided in
+  `modules/fbx/assimp_shims`). Use the engine's bundled `thirdparty/zlib` for
+  compression. All importers but FBX and glTF2 and all exporters but glTF2 are
+  disabled with `ASSIMP_BUILD_NO_*` defines (see `modules/fbx/SCsub`); the USD
+  importer also needs the `contrib/tinyusdz` nested submodule and stays
+  disabled.
+- Validated with 88 clean source compiles and a self-contained link of the
+  module source set (zlib and libm aside): core, material, post-processing,
+  FBX importer and the glTF2 importer/exporter.
+
+
 ## astcenc
 
 - Upstream: https://github.com/ARM-software/astc-encoder
@@ -109,6 +140,26 @@ Patches:
 - `0007-unused-value.patch` ([GH-125561](https://github.com/northstarengine/northstar/pull/125561))
 
 
+## BehaviorTree.CPP
+
+- Upstream: https://github.com/BehaviorTree/BehaviorTree.CPP
+- Version: 4.11.2 (4a4d1ca18c2fba690e950ec2ef0a883c49162346, 2026)
+- License: MIT
+
+Integration:
+
+- Git submodule `thirdparty/BehaviorTree.CPP`, pinned to the version above.
+- Build the sources in `src/` (excluding the optional components backed by
+  system dependencies: `controls/manual_node.cpp` (ncurses),
+  `loggers/bt_sqlite_logger.cpp` (SQLite), `loggers/groot2_publisher.cpp`
+  (libzmq) and the Windows-only `shared_library_WIN.cpp`), together with the
+  bundled `3rdparty/tinyxml2/tinyxml2.cpp`. Use `include/`,
+  `3rdparty/{tinyxml2,minicoro,minitrace,flatbuffers}` as include paths and
+  define `BTCPP_LIBRARY_VERSION` to the version above.
+- `schematron_template.gen.h` is generated from `src/schematron_template.h.in`
+  and `src/btcpp4_schematron.sch` the same way upstream CMake does.
+
+
 ## brotli
 
 - Upstream: https://github.com/google/brotli
@@ -131,6 +182,20 @@ Files extracted from upstream source:
 Files extracted from upstream source:
 
 - `ca-bundle.crt`
+
+
+## cgltf
+
+- Upstream: https://github.com/jkuhlmann/cgltf
+- Version: git (85cd62382dfea638278962690cf515023f33ed00, 2026)
+- License: MIT
+
+Integration:
+
+- Git submodule `thirdparty/cgltf`, pinned to the version above. Header-only
+  glTF 2.0 parser/loader and writer: include `cgltf.h` (or `cgltf_write.h`) with
+  `thirdparty/cgltf` on the include path, defining `CGLTF_IMPLEMENTATION` (and
+  `CGLTF_WRITE_IMPLEMENTATION`) in exactly one translation unit.
 
 
 ## clipper2
@@ -315,6 +380,60 @@ Integration:
   CACAO initialization continue to use the existing SSAO implementation.
 - The upstream `FidelityFX-CACAO` checkout is left unchanged; this extracted
   copy keeps the engine integration and generated shaders in the main repository.
+
+## FidelityFX-SDK
+
+- Upstream: https://github.com/GPUOpen-LibrariesAndSDKs/FidelityFX-SDK
+- Version: 2.4.0 (7539ae8b6568ad29ed78a753404351daf3b5cca7, 2026)
+- License: MIT
+
+Integration:
+
+- Git submodule `thirdparty/FidelityFX-SDK`, pinned to the version above.
+  Chosen replacement for `amd-fsr`/`amd-fsr2` (see the migration table in the
+  "Ave" section); the FSR module rewiring is a separate step (the engine's
+  current FSR2 2.2.1 integration predates this SDK layout).
+- The upscaling library is `Kits/FidelityFX`: the generic API layer
+  (`api/include`, `api/internal`), the FSR2/FSR3.1 upscaler
+  (`upscalers/fsr3/include`, `upscalers/fsr3/internal`, shader sources in
+  `upscalers/fsr3/internal/shaders`) and the GPU backends (`backend/dx12`,
+  `backend/vk`). Compile as C++20 with `api/include`, `api/internal`,
+  `upscalers/include`, `upscalers/fsr3/include` and `upscalers/fsr3/internal`
+  on the include path.
+- Portability notes found while validating: `ffx_api.h` hardcodes
+  `__declspec(dllexport)` (neutralize on GCC); `ffx_provider.h` and
+  `ffx_api.cpp` reference a `ffxProviderExternal` type that is missing from
+  the public drop; MSVC CRT calls (`strncpy_s`, `wcscpy_s`, `swprintf_s`,
+  `_countof`) and `ui64` literals appear in the sources; the private context
+  exceeds the placeholder `FFX_SDK_DEFAULT_CONTEXT_SIZE` (512 KiB) with GCC
+  layouts (~614 KiB); the two `*_shaderblobs.cpp` units need the generated
+  `*_permutations.h` headers from the upstream shader-build step (the shader
+  sources are provided in `internal/shaders`).
+- Validated with 9 clean source compiles: the API layer and the FSR2/FSR3.1
+  upscaler/provider units (shader-blob units excluded as above).
+
+
+## Filament
+
+- Upstream: https://github.com/google/filament
+- Version: git (30c80ec479abd3e693c33a5ea095ccc7b0b44ee4, 2026)
+- License: Apache 2.0
+
+Integration:
+
+- Git submodule `thirdparty/Filament`, pinned to the version above (post
+  1.83.0 RC cut). The renderer core is `filament/` (GPU backends under
+  `filament/backend/`), the material compiler is `libs/filamat`, and the
+  support libraries are in `libs/` (`utils`, `math`, `filabridge`, `filaflat`,
+  `image`, `geometry`, `gltfio`, ...).
+- Compile as C++20 with `-fpermissive` on GCC (injected `using` aliases) and
+  include roots `libs/<lib>/include`, `filament/backend/include`, plus the
+  bundled third parties `third_party/robin-map/include` and
+  `third_party/mikktspace/include`. `libs/geometry` uses the engine's bundled
+  `thirdparty/meshoptimizer`. Full wiring (device backends, shader generation
+  from `shaders/`, material packages) follows the upstream CMake build.
+- Validated with 46 clean source compiles: `libs/utils`, `libs/filabridge`,
+  `libs/filaflat`, `libs/image` and `libs/geometry`.
 
 
 ## fonts
@@ -571,6 +690,33 @@ Patches:
 - `0001-backport-upstream-commit-63f2f57.patch` ([GH-121974](https://github.com/northstarengine/northstar/pull/121974))
 
 
+## KTX-Software
+
+- Upstream: https://github.com/KhronosGroup/KTX-Software
+- Version: git (7078dfdfd92dc96cfed93ee26b0197b6477cec73, 2026)
+- License: Apache 2.0
+
+Integration:
+
+- Git submodule `thirdparty/KTX-Software`, pinned to the version above (post
+  v5.0.0-rc2). Upstream successor of the vendored `libktx` subset (see the
+  "libktx" section); `modules/ktx` now builds this submodule.
+- The library is `lib/src` plus `external/dfdutils`, with `lib/include`,
+  `lib/src` (bundled `vk_format.h`/`gl_format.h`), `other_include`, `utils`,
+  `external/` and `external/dfdutils` on the include path (for `KHR/khr_df.h`,
+  `dfdutils/dfd.h` and `unused.h`). `texture2.c` uses the engine's bundled
+  `zstd` headers; `basis_transcode.cpp` and `miniz_wrapper.cpp` build against
+  the engine's bundled `thirdparty/basis_universal` (older than the copy in
+  `external/basis_universal`; `modules/ktx/SCsub` maps the few renamed
+  transcoder symbols back to the vendored names). KTX1/KTX2 support is always
+  compiled; the optional pieces are the Vulkan/OpenGL upload paths
+  (`vk_funcs.c`, `gl_funcs.c`, `glloader.c`), `etcunpack.cxx` and the encoder
+  sources (`basis_encode.cpp`, `astc_codec.cpp`).
+- `modules/ktx` builds the read-side source set from `lib/src` plus
+  `external/dfdutils`; its loader is API-compatible with the vendored 4.4.2
+  subset (no module code changes were needed).
+
+
 ## libbacktrace
 
 - Upstream: https://github.com/ianlancetaylor/libbacktrace
@@ -634,7 +780,9 @@ Files extracted from upstream source:
 
 Integration notes:
 
-- The 4.4.2 source subset is vendored at `thirdparty/libktx`, the path used by `modules/ktx/SCsub`.
+- The 4.4.2 source subset is vendored at `thirdparty/libktx`. Superseded by the
+  `KTX-Software` submodule: `modules/ktx` now builds `thirdparty/KTX-Software`
+  instead of this subset, which is kept for reference.
 - Basis Universal include paths and the UASTC LDR transcoder type are adapted to the engine's bundled Basis version.
 - 3D ASTC format cases are disabled because the engine's Vulkan headers do not define those formats.
 
@@ -1020,6 +1168,25 @@ Patches:
 - `0004-add-header-guard.patch` ([GH-121392](https://github.com/northstarengine/northstar/pull/121392))
 
 
+## OpenImageDenoise
+
+- Upstream: https://github.com/RenderKit/oidn
+- Version: 2.5.1 (6602ee2ca38a1a2a02135beed8f6e68eed630180, 2026)
+- License: Apache 2.0
+
+Integration:
+
+- Git submodule `thirdparty/OpenImageDenoise`, pinned to the version above.
+- The library is `api/api.cpp` plus `common/` and `core/`; the device backends
+  are in `devices/` (CPU/GPU) and the trained weights in `weights/`. Compile
+  with the repo root, `include/`, `core/`, `common/` and `api/` on the include
+  path and a generated `config.h` (from `include/OpenImageDenoise/config.h.in`,
+  resolved both as the bare `config.h` and as
+  `include/OpenImageDenoise/config.h`). Define `OIDN_LIBRARY_NAME` (library
+  name string used by the module loader).
+- Validated with 34 clean source compiles: `api`, `common` and `core`.
+
+
 ## openxr
 
 - Upstream: https://github.com/KhronosGroup/OpenXR-SDK
@@ -1055,6 +1222,22 @@ Patches:
 - `0001-remove-try-catch.patch` ([GH-123123](https://github.com/northstarengine/northstar/pull/123123))
 
 
+## ozz-animation
+
+- Upstream: https://github.com/guillaumeblanc/ozz-animation
+- Version: 0.17.0 (744eb9d99f606eda849acb0b1204f7a3dc20bca1, 2026)
+- License: MIT
+
+Integration:
+
+- Git submodule `thirdparty/ozz-animation`, pinned to the version above.
+- The animation runtime and offline builders are the `src/**/*.cc` sources
+  outside `animation/offline/fbx/` (Autodesk FBX SDK tooling) and
+  `animation/offline/tools/` (jsoncpp-based `import2ozz` tool), with `include/`
+  and `src/` on the include path. `samples/`, `test/` and `extern/` are not
+  part of the engine build.
+
+
 ## pcre2
 
 - Upstream: https://github.com/PCRE2Project/pcre2
@@ -1072,16 +1255,44 @@ Files extracted from upstream source:
 - `AUTHORS.md` and `LICENCE.md`
 
 
-## recastnavigation
+## PhysX
+
+- Upstream: https://github.com/NVIDIA-Omniverse/PhysX
+- Version: 4.1.2 (a2c0428acab643e60618c681b501e86f7fd558cc, 2022)
+- License: BSD 3-Clause
+
+Integration:
+
+- Git submodule `thirdparty/PhysX`, pinned to the version above. Chosen
+  replacement for `jolt_physics` in real-time physics (see the migration table
+  in the "Ave" section); the physics-server module work is a separate step.
+- Sources: `physx/include` (public API), `pxshared/include` (foundation
+  headers) and `physx/source/` (`foundation`, `common`, `geomutils`,
+  `lowlevel`, `lowlevelaabb`, `lowleveldynamics`, `immediatemode`, `physx`
+  and friends). Compile with exactly one of `NDEBUG`/`_DEBUG` defined,
+  `PX_PHYSX_STATIC_LIB` for static builds, and include roots `physx/include`,
+  `pxshared/include`, `physx/source` plus the `include/` and `src/` folders of
+  each built module (`foundation`, `common`, `geomutils`) and the
+  `geomutils/src` subfolders. Skip per-platform folders such as
+  `common/src/windows/` on Linux. The upstream premake
+  (`generate_projects.sh`) flow is not needed when compiling the modules
+  directly.
+- Validated with 138 clean source compiles: `geomutils`, `foundation` and
+  `common`.
+
+
+## RecastNavigation
 
 - Upstream: https://github.com/recastnavigation/recastnavigation
-- Version: 1.6.0 (6dc1667f580357e8a2154c28b7867bea7e8ad3a7, 2023)
+- Version: git (9f4ce64458dfae86e1239c525ddc219c4e9e06f1, 2026)
 - License: zlib
 
-Files extracted from upstream source:
+Integration:
 
-- `Recast/` folder without `CMakeLists.txt`
-- `License.txt`
+- Git submodule `thirdparty/RecastNavigation`, pinned to the version above.
+  `modules/navigation_3d/SCsub` builds the `Recast/Source` sources backing the
+  3D navigation mesh, with `Recast/Include` on the include path. This replaces
+  the previously vendored `Recast/` subset (archived in `thirdparty/Ave`).
 
 
 ## re-spirv
@@ -1144,6 +1355,32 @@ Patches:
 - `0007-fix-linux-getenv-unsafe.patch` ([GH-124017](https://github.com/northstarengine/northstar/pull/124017))
 
 
+## slang
+
+- Upstream: https://github.com/shader-slang/slang
+- Version: git (83e26843e3081f390e79f5271c5124e0b1f41ca0, 2026)
+- License: Apache 2.0 WITH LLVM-exception
+
+Integration:
+
+- Git submodule `thirdparty/slang`, pinned to the version above (post
+  v2026.24.1).
+- The compiler libraries are `source/core`, `source/compiler-core` and
+  `source/slang` (the front end and emitter proper), with public headers in
+  `include/` and fiddle-generated code checked in under `generated/source`.
+  Compile as C++20 with `include/`, `source/`, `generated/source` and the repo
+  root on the include path plus a generated `slang-tag-version.h` (from
+  `slang-tag-version.h.in`).
+- The `external/` dependencies are nested submodules (unordered_dense, miniz,
+  lz4, fast_float, spirv-headers, dxc, glslang, ...). With those fetched, the
+  DXC and Tint interop adapters (`slang-dxc-compiler.cpp`,
+  `slang-tint-compiler.cpp`) additionally need the WSL stub headers of the
+  pinned `external/dxc` and the `slang-tint-headers` pin respectively and are
+  excluded from the validation below.
+- Validated with 102 clean source compiles: `source/core` and
+  `source/compiler-core` (interop adapters excluded as above).
+
+
 ## smaa
 
 - Upstream: https://github.com/iryoku/smaa
@@ -1156,17 +1393,23 @@ Files extracted from upstream source:
 - Textures generated using the Python scripts in the `Scripts` folder
 
 
-## spirv-cross
+## SPIRV-Cross
 
 - Upstream: https://github.com/KhronosGroup/SPIRV-Cross
-- Version: vulkan-sdk-1.4.335.0 (fb0c1a307cca4b4a9d891837bf4c44d17fe2d324, 2025)
+- Version: git (41c2648c7d1d45b9c97922af2f6ad75e26802c29, 2026)
 - License: Apache 2.0
 
-Files extracted from upstream source:
+Integration:
 
-- All `.cpp`, `.hpp` and `.h` files, minus `main.cpp`, `spirv.h*`, `spirv_cross_c.*`, `spirv_hlsl.*`, `spirv_cpp.*`
-- `include/` folder
-- `LICENSE` and `LICENSES/` folder, minus `CC-BY-4.0.txt`
+- Git submodule `thirdparty/SPIRV-Cross`, pinned to the version above. This
+  replaces the previously vendored subset (archived in `thirdparty/Ave`).
+- `drivers/metal/SCsub` builds `spirv_cfg.cpp`, `spirv_cross.cpp`,
+  `spirv_parser.cpp`, `spirv_msl.cpp`, `spirv_reflect.cpp`, `spirv_glsl.cpp`,
+  `spirv_cross_parsed_ir.cpp` and `spirv_cross_util.cpp`, with the repository
+  root, `include/` and the `spirv-headers` unified1 headers on the include
+  path. The Apple platform builds (`macos`, `ios`, `visionos`) add
+  `thirdparty/SPIRV-Cross` to their include path for the Metal shader
+  translation.
 
 Versions of this SDK do not have to match the `vulkan` section, as this SDK is required
 to generate Metal source from Vulkan SPIR-V.
@@ -1203,6 +1446,29 @@ Patches:
 - `0001-zero-size-for-sc-sized-arrays.patch` ([GH-94985](https://github.com/northstarengine/northstar/pull/94985))
 - `0002-spirv-headers.patch` ([GH-111452](https://github.com/northstarengine/northstar/pull/111452))
 - `0003-findnode-id-lookup-table.patch` ([GH-121835](https://github.com/northstarengine/northstar/pull/121835))
+
+
+## SPIRV-Tools
+
+- Upstream: https://github.com/KhronosGroup/SPIRV-Tools
+- Version: git (233e5476792e94b8db96db8e6680e3d543537e91, 2026)
+- License: Apache 2.0
+
+Integration:
+
+- Git submodule `thirdparty/SPIRV-Tools`, pinned to the version above.
+- The build needs generated tables first: `utils/ggt.py` generates
+  `core_tables_body.inc` and `core_tables_header.inc` from the SPIRV-Headers
+  grammar JSONs, `utils/generate_registry_tables.py` generates `generators.inc`
+  from `spir-v.xml`, `utils/generate_language_headers.py` generates `DebugInfo.h`
+  and `OpenCLDebugInfo100.h`, and `utils/update_build_version.py` generates
+  `build-version.inc`. The engine's vendored `spirv-headers` only carries the
+  `unified1` C headers, so the grammar JSONs must come from a matching
+  KhronosGroup/SPIRV-Headers checkout.
+- The library sources are `source/**.cpp` minus `fuzz/`, `wasm/`, tests and the
+  optional `mimalloc.cpp` hook; `include/` and the repository root go on the
+  include path. `modules/glslang` can consume the optimizer by enabling
+  `ENABLE_OPT` and adding `thirdparty/SPIRV-Tools/include` to its include path.
 
 
 ## swappy-frame-pacing
@@ -1253,6 +1519,29 @@ Patches:
 - `0002-fix-multipart-header-stale-size.patch` ([GH-124638](https://github.com/northstarengine/northstar/pull/124638))
 
 
+## TressFX
+
+- Upstream: https://github.com/GPUOpen-Effects/TressFX
+- Version: 4.1 (ba0bdacdfb964e38522fda812bf23169bc5fa603, 2020)
+- License: MIT
+
+Integration:
+
+- Git submodule `thirdparty/TressFX`, pinned to the version above.
+- The hair library is `src/TressFX/` together with the AMD math helpers in
+  `src/Math/` and the shaders in `src/TressFX/Shaders/`. Compile with `src/`,
+  `src/TressFX/` and `src/Math/` on the include path and `TRESSFX_VK` defined
+  (selects the Vulkan flavor of the GPU access layer in `src/EngineInterface.h`).
+- The GPU access layer (EI) is implemented by the bundled sample framework
+  against Cauldron (nested `libs/cauldron` submodule, Windows oriented). The
+  engine integration replaces it with its own EI implementation; the full core
+  source set compiles against the EI API surface (validated).
+- Portability adjustments applied in the submodule working tree:
+  `src/TressFX/TressFXAsset.h` include separator fix (`Math\\Transform.h` to
+  `Math/Transform.h`) and `src/SceneGLTFImpl.h` (`GetWorldSpaceSkeletonMats`
+  returns a reference instead of relying on the MSVC rvalue-binding extension).
+
+
 ## ufbx
 
 - Upstream: https://github.com/ufbx/ufbx
@@ -1261,7 +1550,9 @@ Patches:
 
 Integration:
 
-- Git submodule `thirdparty/ufbx`, pinned to the version above. `modules/fbx/SCsub` builds `ufbx.c`.
+- Git submodule `thirdparty/ufbx`, pinned to the version above. Superseded by
+  the `Assimp` submodule: `modules/fbx` now builds `thirdparty/Assimp` instead
+  of `ufbx.c`; the submodule is kept for reference.
 
 
 ## vhacd
@@ -1323,8 +1614,9 @@ Files extracted from upstream source:
 `vk_enum_string_helper.h` is taken from the matching `Vulkan-Utility-Libraries`
 SDK release: https://github.com/KhronosGroup/Vulkan-Utility-Libraries/blob/main/include/vulkan/vk_enum_string_helper.h
 
-`vk_mem_alloc.h` is taken from https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator
-Version: 3.3.0 (1d8f600fd424278486eade7ed3e877c99f0846b1, 2025)
+`vk_mem_alloc.h` is taken from the `VulkanMemoryAllocator` submodule (see the
+"VulkanMemoryAllocator" section), from `include/vk_mem_alloc.h`
+Version: 3.5.0 (0f1a757da579831283413295cc7f3b47eb521c77, 2026)
 `vk_mem_alloc.cpp` is a Northstar file and should be preserved on updates.
 
 Patches:
@@ -1333,6 +1625,23 @@ Patches:
 - `0002-VMA-northstar-vulkan.patch` ([GH-97510](https://github.com/northstarengine/northstar/pull/97510))
 - `0003-VMA-add-vmaCalculateLazilyAllocatedBytes.patch` ([GH-99257](https://github.com/northstarengine/northstar/pull/99257))
 - `0004-VMA-ignore-maxMemoryAllocationCount.patch` ([GH-125146](https://github.com/northstarengine/northstar/pull/125146))
+
+
+## VulkanMemoryAllocator
+
+- Upstream: https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator
+- Version: 3.5.0 (0f1a757da579831283413295cc7f3b47eb521c77, 2026)
+- License: MIT
+
+Integration:
+
+- Git submodule `thirdparty/VulkanMemoryAllocator`, pinned to the version above.
+- The engine's working copy is `thirdparty/vulkan/vk_mem_alloc.h`, taken from this
+  submodule's `include/vk_mem_alloc.h` with the Northstar patches listed under
+  the "vulkan" section applied on top (`0002`, `0003` and `0004`; `0004` is
+  rebased to the free bit `0x800` since `0x400` is now `KHR_EXTENDED_FLAGS_BIT`).
+  It is compiled once by `thirdparty/vulkan/vk_mem_alloc.cpp` and consumed by
+  `drivers/vulkan`.
 
 
 ## wayland

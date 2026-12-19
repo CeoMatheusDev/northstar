@@ -13,7 +13,7 @@ env_metal = env.Clone()
 thirdparty_obj = []
 
 thirdparty_spirv_headers_dir = "#thirdparty/spirv-headers/"
-thirdparty_dir = "#thirdparty/spirv-cross/"
+thirdparty_dir = "#thirdparty/SPIRV-Cross/"
 thirdparty_sources = [
     "spirv_cfg.cpp",
     "spirv_cross.cpp",

@@ -1,5 +1,5 @@
 /**************************************************************************/
-/*  editor_scene_importer_ufbx.h                                          */
+/*  editor_scene_importer_assimp.h                                        */
 /**************************************************************************/
 /*                         This file is part of:                          */
 /*                             NORTHSTAR ENGINE                               */
@@ -35,12 +35,13 @@
 class Animation;
 class Node;
 
-class EditorSceneFormatImporterUFBX : public EditorSceneFormatImporter {
-	GDCLASS(EditorSceneFormatImporterUFBX, EditorSceneFormatImporter);
+// FBX scene importer using the Assimp backend (see FBXDocument).
+class EditorSceneFormatImporterAssimp : public EditorSceneFormatImporter {
+	GDCLASS(EditorSceneFormatImporterAssimp, EditorSceneFormatImporter);
 
 public:
 	enum FBX_IMPORTER_TYPE {
-		FBX_IMPORTER_UFBX,
+		FBX_IMPORTER_ASSIMP,
 		FBX_IMPORTER_FBX2GLTF,
 	};
 	virtual void get_extensions(List<String> *r_extensions) const override;
