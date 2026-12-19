@@ -20,6 +20,25 @@ assigned as fields, and its methods can be called with Lua's `:` syntax. The
 `Vector2`, `Vector3`, and `Color` constructors are available for reflected
 properties and method arguments.
 
+Lua functions can be passed where the engine expects a `Callable`, including
+signal connections:
+
+```lua
+function _ready()
+    self:connect("tree_entered", _on_tree_entered)
+end
+
+function _on_tree_entered()
+    print("Entered the tree")
+end
+```
+
+Lua tables passed to engine methods are converted to `Array` when they contain
+a dense sequence starting at index 1, and to `Dictionary` otherwise. Engine
+`Array` and `Dictionary` values convert back to Lua tables. Empty Lua tables
+convert to empty `Array` values. Lua `nil` cannot represent stored array or
+dictionary values; attempts to convert those entries are reported.
+
 LuaJIT's `io`, `os`, `package`, `debug`, and `jit` libraries, along with
 `require`, `dofile`, and `loadfile`, are not exposed to scripts. Debugging, code
 completion/LSP, script export, and mobile or Web targets are not implemented

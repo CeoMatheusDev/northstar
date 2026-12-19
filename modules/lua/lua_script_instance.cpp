@@ -30,12 +30,14 @@
 
 #include "lua_script_instance.h"
 
+#include "lua_callable.h"
 #include "lua_script_language.h"
 
 #include "core/object/object.h"
 #include "core/string/ustring.h"
 
 #include <cmath>
+#include <mutex>
 
 extern "C" {
 #include "lua.h"
@@ -44,6 +46,21 @@ extern "C" {
 }
 
 static constexpr const char *LUA_OBJECT_METATABLE = "Northstar.Object";
+static constexpr int LUA_VARIANT_MAX_DEPTH = 64;
+
+char lua_state_context_registry_key;
+
+LuaScriptState::~LuaScriptState() {
+	if (state) {
+		lua_close(state);
+	}
+}
+
+void LuaScriptState::unref() {
+	if (reference_count.fetch_sub(1, std::memory_order_acq_rel) == 1) {
+		memdelete(this);
+	}
+}
 
 static int _absolute_index(lua_State *p_state, int p_index) {
 	return p_index > 0 || p_index <= LUA_REGISTRYINDEX ? p_index : lua_gettop(p_state) + p_index + 1;
@@ -106,7 +123,12 @@ static Object *_get_object(lua_State *p_state, int p_index) {
 	return id ? ObjectDB::get_instance(*id) : nullptr;
 }
 
-static void _push_variant(lua_State *p_state, const Variant &p_value) {
+void LuaScriptInstance::_push_variant(lua_State *p_state, const Variant &p_value, int p_depth) {
+	if (p_depth > LUA_VARIANT_MAX_DEPTH) {
+		ERR_PRINT("Lua Variant conversion exceeded its maximum nesting depth.");
+		lua_pushnil(p_state);
+		return;
+	}
 	switch (p_value.get_type()) {
 		case Variant::NIL:
 			lua_pushnil(p_state);
@@ -158,7 +180,43 @@ static void _push_variant(lua_State *p_state, const Variant &p_value) {
 			const lua_Number values[] = { value.r, value.g, value.b, value.a };
 			_push_typed_table(p_state, "Color", keys, values, 4);
 		} break;
+		case Variant::ARRAY: {
+			const Array array = p_value;
+			lua_createtable(p_state, array.size(), 0);
+			for (int i = 0; i < array.size(); i++) {
+				const Variant element = array[i];
+				if (element.get_type() == Variant::NIL) {
+					ERR_PRINT("Lua tables cannot preserve nil Array elements.");
+				}
+				_push_variant(p_state, element, p_depth + 1);
+				lua_rawseti(p_state, -2, i + 1);
+			}
+		} break;
+		case Variant::DICTIONARY: {
+			const Dictionary dictionary = p_value;
+			lua_createtable(p_state, 0, dictionary.size());
+			for (const KeyValue<Variant, Variant> &entry : dictionary) {
+				if (entry.key.get_type() == Variant::NIL) {
+					ERR_PRINT("Cannot convert a Dictionary with a nil key to a Lua table.");
+					continue;
+				}
+				_push_variant(p_state, entry.key, p_depth + 1);
+				if (lua_isnil(p_state, -1)) {
+					lua_pop(p_state, 1);
+					ERR_PRINT("Cannot convert this Dictionary key to a Lua table.");
+					continue;
+				}
+				_push_variant(p_state, entry.value, p_depth + 1);
+				if (entry.value.get_type() == Variant::NIL) {
+					lua_pop(p_state, 1);
+					ERR_PRINT("Lua tables cannot preserve Dictionary entries with nil values.");
+					continue;
+				}
+				lua_rawset(p_state, -3);
+			}
+		} break;
 		default:
+			ERR_PRINT(vformat("Unsupported Variant type '%s' passed to Lua.", Variant::get_type_name(p_value.get_type())));
 			lua_pushnil(p_state);
 			break;
 	}
@@ -174,7 +232,11 @@ static bool _read_table_number(lua_State *p_state, int p_table, const char *p_ke
 	return valid;
 }
 
-static bool _to_variant(lua_State *p_state, int p_index, Variant &r_value) {
+bool LuaScriptInstance::_to_variant(lua_State *p_state, int p_index, Variant &r_value, int p_depth) {
+	if (p_depth > LUA_VARIANT_MAX_DEPTH) {
+		ERR_PRINT("Lua Variant conversion exceeded its maximum nesting depth.");
+		return false;
+	}
 	switch (lua_type(p_state, p_index)) {
 		case LUA_TNIL:
 			r_value = Variant();
@@ -206,6 +268,16 @@ static bool _to_variant(lua_State *p_state, int p_index, Variant &r_value) {
 			r_value = object;
 			return true;
 		}
+		case LUA_TFUNCTION: {
+			// Wrap the function into a Callable so it can be used with signals, timers, etc.
+			lua_pushvalue(p_state, _absolute_index(p_state, p_index));
+			lua_getglobal(p_state, "self");
+			Object *owner = _get_object(p_state, -1);
+			lua_pop(p_state, 1);
+			LuaCallableCustom *callable = memnew(LuaCallableCustom(p_state, owner ? owner->get_instance_id() : ObjectID()));
+			r_value = Callable(callable);
+			return true;
+		}
 		case LUA_TTABLE: {
 			const int table = _absolute_index(p_state, p_index);
 			lua_getfield(p_state, table, "__type");
@@ -230,7 +302,57 @@ static bool _to_variant(lua_State *p_state, int p_index, Variant &r_value) {
 				r_value = Color(x, y, z, w);
 				return true;
 			}
-			return false;
+
+			// Classify a table by checking whether it contains exactly the dense sequence 1..n.
+			const size_t array_length = lua_objlen(p_state, table);
+			size_t key_count = 0;
+			bool sequential = true;
+			lua_pushnil(p_state);
+			while (lua_next(p_state, table) != 0) {
+				key_count++;
+				if (lua_type(p_state, -2) != LUA_TNUMBER) {
+					sequential = false;
+				} else {
+					const lua_Number index = lua_tonumber(p_state, -2);
+					if (index < 1 || index > array_length || std::floor(index) != index) {
+						sequential = false;
+					}
+				}
+				lua_pop(p_state, 1);
+			}
+			sequential = sequential && key_count == array_length;
+			if (sequential) {
+				Array array;
+				array.resize(array_length);
+				for (size_t i = 0; i < array_length; i++) {
+					lua_rawgeti(p_state, table, i + 1);
+					Variant element;
+					if (!LuaScriptInstance::_to_variant(p_state, -1, element, p_depth + 1)) {
+						lua_pop(p_state, 1);
+						return false;
+					}
+					array[i] = element;
+					lua_pop(p_state, 1);
+				}
+				r_value = array;
+				return true;
+			}
+
+			Dictionary dictionary;
+			lua_pushnil(p_state);
+			while (lua_next(p_state, table) != 0) {
+				Variant dict_key;
+				Variant dict_value;
+				if (!LuaScriptInstance::_to_variant(p_state, -2, dict_key, p_depth + 1) || !LuaScriptInstance::_to_variant(p_state, -1, dict_value, p_depth + 1)) {
+					ERR_PRINT("Unsupported key or value type converting a Lua table to Dictionary.");
+					lua_pop(p_state, 1);
+					continue;
+				}
+				dictionary[dict_key] = dict_value;
+				lua_pop(p_state, 1);
+			}
+			r_value = dictionary;
+			return true;
 		}
 		default:
 			return false;
@@ -251,7 +373,7 @@ static int _lua_object_call(lua_State *p_state) {
 	arguments.resize(argument_count);
 	argument_pointers.resize(argument_count);
 	for (int i = 0; i < argument_count; i++) {
-		if (!_to_variant(p_state, i + 2, arguments.write[i])) {
+		if (!LuaScriptInstance::_to_variant(p_state, i + 2, arguments.write[i])) {
 			ERR_PRINT(vformat("Unsupported Lua argument type calling Object.%s().", String::utf8(method_name)));
 			lua_pushnil(p_state);
 			return 1;
@@ -266,7 +388,7 @@ static int _lua_object_call(lua_State *p_state) {
 		lua_pushnil(p_state);
 		return 1;
 	}
-	_push_variant(p_state, result);
+	LuaScriptInstance::_push_variant(p_state, result);
 	return 1;
 }
 
@@ -289,7 +411,7 @@ static int _lua_object_index(lua_State *p_state) {
 	bool valid = false;
 	const Variant value = object->get(name, &valid);
 	if (valid) {
-		_push_variant(p_state, value);
+		LuaScriptInstance::_push_variant(p_state, value);
 	} else {
 		lua_pushnil(p_state);
 	}
@@ -300,7 +422,7 @@ static int _lua_object_newindex(lua_State *p_state) {
 	Object *object = _get_object(p_state, 1);
 	const char *key = lua_tostring(p_state, 2);
 	Variant value;
-	if (!object || !key || !_to_variant(p_state, 3, value)) {
+	if (!object || !key || !LuaScriptInstance::_to_variant(p_state, 3, value)) {
 		ERR_PRINT("Unsupported Lua property assignment on an Object.");
 		return 0;
 	}
@@ -335,6 +457,11 @@ LuaScriptInstance::LuaScriptInstance(const Ref<LuaScript> &p_script, Object *p_o
 		ERR_PRINT("Unable to create a LuaJIT state for a script instance.");
 		return;
 	}
+	shared_state = memnew(LuaScriptState);
+	shared_state->state = state;
+	lua_pushlightuserdata(state, &lua_state_context_registry_key);
+	lua_pushlightuserdata(state, shared_state);
+	lua_rawset(state, LUA_REGISTRYINDEX);
 
 	luaL_openlibs(state);
 	_remove_global(state, "debug");
@@ -369,8 +496,12 @@ LuaScriptInstance::LuaScriptInstance(const Ref<LuaScript> &p_script, Object *p_o
 }
 
 LuaScriptInstance::~LuaScriptInstance() {
-	if (state) {
-		lua_close(state);
+	if (shared_state) {
+		{
+			std::lock_guard<std::recursive_mutex> lock(shared_state->mutex);
+			shared_state->active.store(false, std::memory_order_release);
+		}
+		shared_state->unref();
 	}
 }
 
@@ -378,6 +509,7 @@ bool LuaScriptInstance::set(const StringName &p_name, const Variant &p_value) {
 	if (!state) {
 		return false;
 	}
+	std::lock_guard<std::recursive_mutex> lock(shared_state->mutex);
 	const CharString name = String(p_name).utf8();
 	lua_getglobal(state, name.get_data());
 	const bool exists = !lua_isnil(state, -1);
@@ -394,6 +526,7 @@ bool LuaScriptInstance::get(const StringName &p_name, Variant &r_ret) const {
 	if (!state) {
 		return false;
 	}
+	std::lock_guard<std::recursive_mutex> lock(shared_state->mutex);
 	const CharString name = String(p_name).utf8();
 	lua_getglobal(state, name.get_data());
 	if (lua_isnil(state, -1)) {
@@ -424,6 +557,7 @@ bool LuaScriptInstance::has_method(const StringName &p_method) const {
 	if (!state) {
 		return false;
 	}
+	std::lock_guard<std::recursive_mutex> lock(shared_state->mutex);
 	const CharString name = String(p_method).utf8();
 	lua_getglobal(state, name.get_data());
 	const bool found = lua_isfunction(state, -1);
@@ -441,6 +575,7 @@ Variant LuaScriptInstance::callp(const StringName &p_method, const Variant **p_a
 		r_error.error = Callable::CallError::CALL_ERROR_INSTANCE_IS_NULL;
 		return Variant();
 	}
+	std::lock_guard<std::recursive_mutex> lock(shared_state->mutex);
 
 	const int stack_top = lua_gettop(state);
 	const CharString name = String(p_method).utf8();

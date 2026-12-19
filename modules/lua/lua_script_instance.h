@@ -34,15 +34,36 @@
 
 #include "lua_script.h"
 
+#include <atomic>
+#include <mutex>
+
 struct lua_State;
+
+struct LuaScriptState {
+	lua_State *state = nullptr;
+	std::atomic_uint reference_count{ 1 };
+	std::atomic_bool active{ true };
+	std::recursive_mutex mutex;
+
+	void ref() { reference_count.fetch_add(1, std::memory_order_relaxed); }
+	void unref();
+	~LuaScriptState();
+};
+
+extern char lua_state_context_registry_key;
 
 class LuaScriptInstance : public ScriptInstance {
 	Ref<LuaScript> script;
 	ObjectID owner_id;
 	lua_State *state = nullptr;
+	LuaScriptState *shared_state = nullptr;
 	bool valid = false;
 
 public:
+	// Lua <-> Variant conversion helpers shared with the module's Lua callbacks.
+	static void _push_variant(lua_State *p_state, const Variant &p_value, int p_depth = 0);
+	static bool _to_variant(lua_State *p_state, int p_index, Variant &r_value, int p_depth = 0);
+
 	bool is_valid() const { return valid; }
 	bool set(const StringName &p_name, const Variant &p_value) override;
 	bool get(const StringName &p_name, Variant &r_ret) const override;
