@@ -33,6 +33,7 @@
 #ifdef TOOLS_ENABLED
 
 #include "../editor/lua_editor_language.h"
+#include "../lua_script.h"
 
 #include "scene/main/node.h"
 #include "tests/test_macros.h"
@@ -66,6 +67,24 @@ TEST_CASE("[Lua] editor completion suggests reflected self methods") {
 	}
 	CHECK(found_get_name);
 	memdelete(owner);
+}
+
+TEST_CASE("[Lua] script can be attached to a Node") {
+	Ref<LuaScript> script;
+	script.instantiate();
+	script->set_source_code("function _ready() end");
+	CHECK(script->reload() == OK);
+	CHECK(script->is_class("Script"));
+
+	List<String> script_extensions;
+	ResourceLoader::get_recognized_extensions_for_type("Script", &script_extensions);
+	CHECK(script_extensions.find("lua") != nullptr);
+
+	Node *node = memnew(Node);
+	node->set_script(script);
+	CHECK(node->get_script() == Variant(script));
+	CHECK(node->get_script_instance() != nullptr);
+	memdelete(node);
 }
 
 #endif // TOOLS_ENABLED
