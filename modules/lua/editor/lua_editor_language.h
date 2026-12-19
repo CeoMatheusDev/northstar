@@ -34,6 +34,7 @@
 
 class LuaEditorLanguage : public EditorLanguage {
 public:
+	Error complete_code(const String &p_code, const String &p_path, Object *p_owner, List<CompletionOption> *r_options, bool &r_force, String &r_call_hint) override;
 	int32_t find_function(const String &p_function, const String &p_code) const override;
 	bool validate(const String &p_code, const String &p_path, List<ScriptError> *r_errors, List<Warning> *r_warnings, List<String> *r_functions, HashSet<int> *r_safe_lines) const override;
 };

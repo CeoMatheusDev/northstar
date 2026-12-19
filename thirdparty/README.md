@@ -735,7 +735,9 @@ Integration:
   x86-64 and ARM64 on macOS; and x86, x86-64 and ARM64 on Windows. Lua scripts
   can be attached to engine Objects and call reflected Object methods through
   `self`.
-- The editor provides Lua syntax highlighting, built-in Node templates and syntax diagnostics. Debugging, completions/LSP and script export are not implemented yet.
+- The editor provides Lua syntax highlighting, built-in Node templates, syntax
+  diagnostics and basic keyword/reflected-member completions. Debugging, LSP
+  and script export are not implemented yet.
 - Scripts do not receive LuaJIT's FFI, filesystem, process, package or debug libraries.
 
 
