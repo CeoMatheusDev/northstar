@@ -19,10 +19,7 @@ def generate_android_binaries(target, source, env):
     if env["target"] == "editor":
         gradle_process += ["generateNorthstarEditor", "generateNorthstarHorizonOSEditor", "generateNorthstarPicoOSEditor"]
     else:
-        if env["module_mono_enabled"]:
-            gradle_process += ["generateNorthstarMonoTemplates"]
-        else:
-            gradle_process += ["generateNorthstarTemplates"]
+        gradle_process += ["generateNorthstarTemplates"]
     gradle_process += ["--quiet"]
 
     if env["debug_symbols"] and not env["separate_debug_symbols"]:

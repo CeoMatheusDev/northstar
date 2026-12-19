@@ -1183,7 +1183,7 @@ void DocTools::generate(BitField<GenerateFlags> p_flags) {
 				c.annotations.push_back(atd);
 			}
 
-			// Skip adding the lang if it doesn't expose anything (e.g. C#).
+			// Skip adding the language if it does not expose any API.
 			if (c.methods.is_empty() && c.constants.is_empty() && c.annotations.is_empty()) {
 				continue;
 			}

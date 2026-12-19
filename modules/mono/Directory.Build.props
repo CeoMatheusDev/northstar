@@ -1,6 +1,0 @@
-<Project>
-  <PropertyGroup>
-    <NorthstarSdkPackageVersionsFilePath>$(MSBuildThisFileDirectory)\SdkPackageVersions.props</NorthstarSdkPackageVersionsFilePath>
-  </PropertyGroup>
-  <Import Project="$(NorthstarSdkPackageVersionsFilePath)" />
-</Project>

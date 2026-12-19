@@ -60,9 +60,8 @@
 #define NORTHSTAR_VERSION_HEX 0x10000 * NORTHSTAR_VERSION_MAJOR + 0x100 * NORTHSTAR_VERSION_MINOR + NORTHSTAR_VERSION_PATCH
 
 // Describes the full configuration of that Northstar version, including the version number,
-// the status (beta, stable, etc.), potential module-specific features (e.g. mono)
-// and double-precision status.
-// Example: "3.1.4.stable.mono.double"
+// the status (beta, stable, etc.), and double-precision status.
+// Example: "3.1.4.stable.double"
 #ifdef REAL_T_IS_DOUBLE
 #define NORTHSTAR_VERSION_FULL_CONFIG NORTHSTAR_VERSION_NUMBER "." NORTHSTAR_VERSION_STATUS NORTHSTAR_VERSION_MODULE_CONFIG ".double"
 #else
@@ -71,11 +70,11 @@
 
 // Similar to NORTHSTAR_VERSION_FULL_CONFIG, but also includes the (potentially custom) NORTHSTAR_VERSION_BUILD
 // description (e.g. official, custom_build, etc.).
-// Example: "3.1.4.stable.mono.double.official"
+// Example: "3.1.4.stable.double.official"
 #define NORTHSTAR_VERSION_FULL_BUILD NORTHSTAR_VERSION_FULL_CONFIG "." NORTHSTAR_VERSION_BUILD
 
 // Same as above, but prepended with Northstar's name and a cosmetic "v" for "version".
-// Example: "Northstar v3.1.4.stable.official.mono.double"
+// Example: "Northstar v3.1.4.stable.double.official"
 #define NORTHSTAR_VERSION_FULL_NAME NORTHSTAR_VERSION_NAME " v" NORTHSTAR_VERSION_FULL_BUILD
 
 // Git commit hash, generated at build time in `core/version_hash.gen.cpp`.
