@@ -75,6 +75,7 @@ TEST_CASE("[Lua] script can be attached to a Node") {
 	script->set_source_code("function _ready() end");
 	CHECK(script->reload() == OK);
 	CHECK(script->is_class("Script"));
+	CHECK(ClassDB::is_parent_class("LuaScript", "Script"));
 
 	List<String> script_extensions;
 	ResourceLoader::get_recognized_extensions_for_type("Script", &script_extensions);
