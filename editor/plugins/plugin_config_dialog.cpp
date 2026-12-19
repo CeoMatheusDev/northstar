@@ -298,13 +298,19 @@ PluginConfigDialog::PluginConfigDialog() {
 	script_option_edit = memnew(OptionButton);
 	script_option_edit->set_tooltip_text(TTR("Required. The scripting language to use for the script.\nNote that a plugin may use several languages at once by adding more scripts to the plugin."));
 	script_option_edit->set_accessibility_name(TTRC("Language:"));
-	int default_lang = 0;
+	int default_lang = -1;
+	int gdscript_lang = -1;
 	for (int i = 0; i < ScriptServer::get_language_count(); i++) {
 		ScriptLanguage *lang = ScriptServer::get_language(i);
 		script_option_edit->add_item(lang->get_name());
-		if (lang->get_name() == "GDScript") {
+		if (lang->get_name() == "LuaJIT") {
 			default_lang = i;
+		} else if (lang->get_name() == "GDScript") {
+			gdscript_lang = i;
 		}
+	}
+	if (default_lang < 0) {
+		default_lang = gdscript_lang >= 0 ? gdscript_lang : 0;
 	}
 	script_option_edit->select(default_lang);
 	grid->add_child(script_option_edit);

@@ -4,7 +4,9 @@ The Lua module embeds LuaJIT and registers `.lua` files as engine scripts. Lua
 scripts can be created from the editor's script dialog, attached to Nodes or
 other Objects, edited with Lua syntax highlighting, and checked for syntax
 errors. The editor offers basic completion for Lua keywords, built-ins,
-functions in the current file, and reflected members of `self`.
+functions in the current file, and reflected members of `self`. LuaJIT is
+preselected when creating scripts and plugin scripts; GDScript remains
+available as an alternative.
 
 ```lua
 function _ready()

@@ -898,12 +898,18 @@ ScriptCreateDialog::ScriptCreateDialog() {
 	gc->add_child(language_menu);
 
 	default_language = -1;
+	int gdscript_language = -1;
 	for (int i = 0; i < ScriptServer::get_language_count(); i++) {
 		String lang = ScriptServer::get_language(i)->get_name();
 		language_menu->add_item(lang);
-		if (lang == "GDScript") {
+		if (lang == "LuaJIT") {
 			default_language = i;
+		} else if (lang == "GDScript") {
+			gdscript_language = i;
 		}
+	}
+	if (default_language < 0) {
+		default_language = gdscript_language;
 	}
 	if (ScriptServer::get_language_count() == 0) {
 		// Edge Case 1: No scripting languages exist at all.
@@ -912,10 +918,10 @@ ScriptCreateDialog::ScriptCreateDialog() {
 		language_menu->set_auto_translate_mode(AUTO_TRANSLATE_MODE_ALWAYS);
 		language_menu->add_item(TTR("No Scripting Languages Available"));
 	} else if (default_language >= 0) {
-		// Normal Case: GDScript is available, select it.
+		// Prefer LuaJIT, falling back to GDScript when LuaJIT is unavailable.
 		language_menu->select(default_language);
 	} else {
-		// Edge Case 2: Other languages exist, but GDScript is disabled.
+		// Edge Case 2: Neither preferred language is available.
 		language_menu->select(0);
 	}
 

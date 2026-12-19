@@ -736,8 +736,9 @@ Integration:
   can be attached to engine Objects and call reflected Object methods through
   `self`.
 - The editor provides Lua syntax highlighting, built-in Node templates, syntax
-  diagnostics and basic keyword/reflected-member completions. Debugging, LSP
-  and script export are not implemented yet.
+  diagnostics and basic keyword/reflected-member completions. LuaJIT is the
+  default language for new scripts and plugin scripts when enabled. Debugging,
+  LSP and script export are not implemented yet.
 - Scripts do not receive LuaJIT's FFI, filesystem, process, package or debug libraries.
 
 
